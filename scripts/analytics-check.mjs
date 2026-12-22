@@ -204,12 +204,21 @@ try {
   assert.equal((await commands(page))[3][2].page_location, production + '/en/');
   await checkEvents(page, 'en');
 
-  await page.goto(production + '/');
-  await page.waitForFunction(() => document.documentElement.lang === 'en-US' && window.gtag !== undefined);
-  await page.waitForNetworkIdle();
+  // The root document redirects to the remembered language. Unrelated network
+  // activity can outlive the redirect, so observe the tag and final document.
+  console.log('Checking the automatic English redirect and its single page view.');
+  const [tagResponse] = await Promise.all([
+    page.waitForResponse(loader),
+    page.goto(production + '/')
+  ]);
+  assert.equal(tagResponse.status(), 200);
+  await page.waitForFunction(() => location.pathname === '/en/' &&
+    document.documentElement.lang === 'en-US' && document.readyState === 'complete' &&
+    typeof window.gtag === 'function');
   assert.equal(tags.length, 3, 'Automatic language redirect must not count the Spanish page');
   assert.deepEqual((await commands(page)).filter(row => row[0] === 'event'),
     [['event', 'page_view', { send_to: id, site_language: 'en' }]]);
+  console.log('English redirect verified. Checking consent withdrawal and cookie removal.');
   await page.evaluate(() => {
     document.cookie = '_ga=test; Secure; Path=/';
     document.cookie = '_ga_TQ66BLYER8=test; Secure; Domain=' + location.hostname + '; Path=/';
@@ -235,12 +244,13 @@ try {
   assert.equal(fields.page_referrer, '');
   assert.ok(!Object.keys(fields).some(k => k.startsWith('campaign_')));
   assert.ok(!JSON.stringify(await commands(page)).includes('private-marker'));
-  await Promise.all([page.waitForNavigation(), page.evaluate(k => {
+  // Withdrawal reloads the document. Check the new consent state after load.
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.evaluate(k => {
     localStorage.removeItem(k);
     window.dispatchEvent(new StorageEvent('storage', { key: k }));
   }, key)]);
-  await page.waitForSelector('#privacy-notice:not([hidden])');
-  await page.waitForNetworkIdle();
+  await page.waitForSelector('#privacy-notice', { visible: true });
+  assert.equal(await page.evaluate(k => localStorage.getItem(k), key), null);
   await inactive(page, tags, 4);
   for (const [width, height, lang] of [
     [390, 844, 'es'], [390, 844, 'en'], [320, 568, 'es'], [320, 568, 'en'],
