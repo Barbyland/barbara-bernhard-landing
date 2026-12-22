@@ -11,3 +11,17 @@ Thumbs.db
 # Material gráfico generado localmente para impresión
 /output/
 /tools/
+
+# Salida reproducible y herramientas locales
+/dist/
+/node_modules/
+/coverage/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netlify/

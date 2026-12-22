@@ -1,0 +1,143 @@
+<section id="proyectos" class="section" aria-labelledby="proyectos-title">
+  <div class="container">
+    <div class="projects-heading">
+      <h2 id="proyectos-title">{{projects.title}}</h2>
+      <p>{{projects.lead}}</p>
+    </div>
+    <div class="featured">
+      <article id="vialid" tabindex="-1" aria-labelledby="vialid-title">
+        <p class="category">{{vialid.category}}</p>
+        <h3 id="vialid-title">Vialid</h3>
+        <p>{{vialid.summary}}</p>
+        <p>{{vialid.details}}</p>
+        <p class="evidence">{{vialid.status}}</p>
+        <div class="project-evidence">
+          <p>{{vialid.design}}</p>
+          <a class="project-shot" href="{{root}}assets/vialid-documentos.webp" data-title="{{vialid.uploadCaption}}">
+            <img src="{{root}}assets/vialid-documentos.webp" alt="{{vialid.uploadAlt}}" width="1376" height="774" loading="lazy" decoding="async">
+            <span>{{vialid.uploadExpand}}</span>
+          </a>
+          <a class="project-shot" href="{{root}}assets/vialid-comparacion.webp" data-title="{{vialid.checkCaption}}">
+            <img src="{{root}}assets/vialid-comparacion.webp" alt="{{vialid.checkAlt}}" width="1382" height="846" loading="lazy" decoding="async">
+            <span>{{vialid.checkExpand}}</span>
+          </a>
+        </div>
+        <div class="project-links">
+          <a class="certificate" href="{{root}}assets/vialid-finalista.webp" data-title="{{vialid.result}}" data-alt="{{vialid.awardAlt}}">{{vialid.result}}<span class="visually-hidden"> · {{vialid.recognition}}</span></a>
+        </div>
+      </article>
+      <article id="faro">
+        <p class="category">{{faro.category}}</p>
+        <h3>FARO</h3>
+        <p>{{faro.summary}}</p>
+        <h4>{{faro.contribution}}</h4>
+        <p>{{faro.details}}</p>
+        <div class="project-evidence">
+          <p>{{faro.design}}</p>
+          <a class="project-shot" href="{{root}}assets/faro-ajustes.webp" data-title="{{faro.caption}}">
+            <img src="{{root}}assets/faro-ajustes.webp" alt="{{faro.alt}}" width="1130" height="750" loading="lazy" decoding="async">
+            <span>{{faro.expand}}</span>
+          </a>
+          <a class="project-shot" href="{{root}}assets/faro-demo-day.webp" data-title="{{faro.dayCaption}}">
+            <img src="{{root}}assets/faro-demo-day.webp" alt="{{faro.dayAlt}}" width="914" height="476" loading="lazy" decoding="async">
+            <span>{{faro.dayExpand}}</span>
+          </a>
+        </div>
+        <div class="project-links">
+          <a href="https://home-faroinnovalab.netlify.app/" target="_blank" rel="noopener noreferrer">{{faro.demo}}</a>
+          <a href="#experiencia-faro">{{faro.experience}}</a>
+        </div>
+      </article>
+    </div>
+    <div class="project-list">
+      <article id="automation" tabindex="-1" aria-labelledby="automation-title">
+        <header>
+          <p class="category">Python · Selenium · Pytest · API Testing</p>
+          <h3 id="automation-title">Automation Testing Framework</h3>
+          <a class="project-shot" href="{{root}}assets/automation-ui.jpg" data-title="Automation Testing Framework · GitHub Actions">
+            <img src="{{root}}assets/automation-ui.jpg" alt="{{framework.alt}}" width="1316" height="393" loading="lazy" decoding="async">
+            <span>{{framework.expand}}</span>
+          </a>
+        </header>
+        <div>
+          <p>{{framework.summary}}</p>
+          <p>{{framework.details}}</p>
+          <p class="evidence">{{framework.results}}</p>
+          <a href="https://github.com/Barbyland/proyecto-final-automation-testing-barbara-bernhard" target="_blank" rel="noopener noreferrer">{{framework.link}}</a>
+        </div>
+      </article>
+      <article id="qa-portfolio">
+        <header>
+          <p class="category">{{qa.category}}</p>
+          <h3>QA Portfolio</h3>
+          <a class="project-shot" href="{{root}}assets/qa-zephyr.png" data-title="{{qa.caption}}">
+            <img src="{{root}}assets/qa-zephyr.png" alt="{{qa.alt}}" width="1606" height="580" loading="lazy" decoding="async">
+            <span>{{qa.expand}}</span>
+          </a>
+        </header>
+        <div>
+          <p>{{qa.summary}}</p>
+          <p class="evidence">{{qa.results}}</p>
+          <a href="https://github.com/Barbyland/qa-portfolio" target="_blank" rel="noopener noreferrer">{{qa.link}}</a>
+        </div>
+      </article>
+      <article id="barby-digital">
+        <header>
+          <p class="category">{{digital.category}}</p>
+          <h3>Barby Digital</h3>
+          <a class="project-shot" href="{{root}}assets/barby-digital.jpg" data-title="{{digital.caption}}">
+            <img src="{{root}}assets/barby-digital.jpg" alt="{{digital.alt}}" width="1366" height="820" loading="lazy" decoding="async">
+            <span>{{digital.expand}}</span>
+          </a>
+        </header>
+        <div>
+          <p>{{digital.summary}}</p>
+          <a href="https://barbydigital.com.ar/" target="_blank" rel="noopener noreferrer">{{digital.link}}</a>
+        </div>
+      </article>
+      <article id="tienda-magica">
+        <header>
+          <p class="category">{{tienda.category}}</p>
+          <h3>Tienda Mágica</h3>
+        </header>
+        <div>
+          <p>{{tienda.summary}}</p>
+          <a href="https://tiendamagica.netlify.app/" target="_blank" rel="noopener noreferrer">{{tienda.link}}</a>
+        </div>
+      </article>
+      <article id="allia">
+        <header>
+          <p class="category">{{allia.category}}</p>
+          <h3>All.ia</h3>
+          <a class="project-shot" href="{{root}}assets/allia-prototipo.jpg" data-title="{{allia.caption}}">
+            <img src="{{root}}assets/allia-prototipo.jpg" alt="{{allia.alt}}" width="824" height="730" loading="lazy" decoding="async">
+            <span>{{allia.expand}}</span>
+          </a>
+        </header>
+        <div>
+          <p>{{allia.summary}}</p>
+          <p>{{allia.details}}</p>
+        </div>
+      </article>
+      <article id="diario">
+        <header>
+          <p class="category">{{diary.category}}</p>
+          <h3>Mi Diario de Carreras</h3>
+          <a class="project-shot" href="{{root}}assets/diario-registro.jpg" data-title="{{diary.caption}}">
+            <img src="{{root}}assets/diario-registro.jpg" alt="{{diary.alt}}" width="1366" height="820" loading="lazy" decoding="async">
+            <span>{{diary.expand}}</span>
+          </a>
+        </header>
+        <div>
+          <p>{{diary.summary}}</p>
+          <p>{{diary.details}}</p>
+          <div class="project-links">
+            <a href="https://barbyland.github.io/mi-diario-de-carreras/" target="_blank" rel="noopener noreferrer">{{diary.demo}}</a>
+            <a href="https://github.com/Barbyland/mi-diario-de-carreras" target="_blank" rel="noopener noreferrer">{{diary.link}}</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>

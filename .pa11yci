@@ -1,14 +1,12 @@
 {
   "defaults": {
     "standard": "WCAG2AA",
-    "timeout": 30000,
+    "timeout": 45000,
+    "runners": ["htmlcs", "axe"],
     "viewport": {
       "width": 375,
       "height": 812
-    },
-    "chromeLaunchConfig": {
-      "args": ["--no-sandbox", "--disable-setuid-sandbox"]
     }
   },
-  "urls": ["http://127.0.0.1:8080/"]
+  "urls": ["http://127.0.0.1:4174/?lang=es", "http://127.0.0.1:4174/en/"]
 }

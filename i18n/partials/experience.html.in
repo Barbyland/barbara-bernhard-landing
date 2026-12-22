@@ -1,0 +1,170 @@
+<section id="experiencia" class="section section-dark" aria-labelledby="experiencia-title">
+  <div class="container">
+    <h2 id="experiencia-title">{{work.title}}</h2>
+    <article id="essential" tabindex="-1" aria-labelledby="essential-title" class="timeline-item">
+      <header>
+        <p class="period">{{essential.period}}</p>
+        <h3 id="essential-title">Essential Travel</h3>
+        <p>{{essential.company}}</p>
+      </header>
+      <div>
+        <p class="role">{{essential.role}}</p>
+        <p>{{essential.overview}}</p>
+        <ul class="highlights">
+          <li>{{essential.rail}}</li>
+          <li>{{essential.rules}}</li>
+          <li>{{essential.issues}}</li>
+          <li>{{essential.guides}}</li>
+        </ul>
+        <details>
+          <summary>{{essential.sales}}</summary>
+          <ul>
+            <li>{{essential.advice}}</li>
+            <li>{{essential.bookings}}</li>
+            <li>{{essential.service}}</li>
+            <li>{{essential.trains}}</li>
+          </ul>
+        </details>
+        <details>
+          <summary>{{essential.platforms}}</summary>
+          <ul>
+            <li>{{essential.engine}}</li>
+            <li>{{essential.cms}}</li>
+          </ul>
+        </details>
+        <details>
+          <summary>{{essential.validation}}</summary>
+          <ul>
+            <li>{{essential.bugs}}</li>
+            <li>{{essential.fixes}}</li>
+          </ul>
+        </details>
+        <details>
+          <summary>{{essential.training}}</summary>
+          <ul>
+            <li>{{essential.manuals}}</li>
+            <li>{{essential.partners}}</li>
+            <li>{{essential.content}}</li>
+          </ul>
+        </details>
+      </div>
+      <section id="ferias" class="event-gallery" aria-labelledby="ferias-title">
+        <div>
+          <h4 id="ferias-title">{{events.title}}</h4>
+          <p>{{events.lead}}</p>
+        </div>
+        <div class="event-photos">
+          <figure>
+            <a href="{{root}}assets/FIt_2015.webp" data-title="{{events.rail}}" aria-label="{{events.railExpand}}">
+              <img src="{{root}}assets/FIt_2015-mini.webp" width="264" height="470" alt="{{events.railAlt}}" loading="lazy" decoding="async">
+            </a>
+            <figcaption>{{events.railCaption}}</figcaption>
+          </figure>
+          <figure>
+            <a href="{{root}}assets/FIT_2026_stand.webp" data-title="{{events.booth}}" aria-label="{{events.boothExpand}}">
+              <img src="{{root}}assets/FIT_2026_stand-mini.webp" width="468" height="468" alt="{{events.boothAlt}}" loading="lazy" decoding="async">
+            </a>
+            <figcaption>{{events.booth}}</figcaption>
+          </figure>
+          <figure>
+            <a href="{{root}}assets/fit_2026.webp" data-title="{{events.fit}}" aria-label="{{events.fitExpand}}">
+              <span class="fit-frame">
+                <img src="{{root}}assets/fit_2026-mini.webp" width="800" height="450" alt="{{events.fitAlt}}" loading="lazy" decoding="async">
+              </span>
+            </a>
+            <figcaption>FIT América Latina 2026</figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+    <article id="experiencia-faro" class="timeline-item">
+      <header>
+        <p class="period">{{faro.period}}</p>
+        <h3>FARO</h3>
+        <p>{{faro.team}}</p>
+      </header>
+      <div>
+        <p class="role" lang="en-US">QA Analyst | Front-End Contributor</p>
+        <ul>
+          <li><strong>{{faro.analysis}}</strong> {{faro.requirements}}</li>
+          <li><strong>{{faro.qa}}</strong> {{faro.tests}}</li>
+          <li><strong>{{faro.api}}</strong> {{faro.endpoints}}</li>
+          <li><strong>{{faro.front}}</strong> {{faro.landing}}</li>
+          <li><strong>{{faro.teamwork}}</strong> {{faro.tools}}</li>
+        </ul>
+        <a href="https://home-faroinnovalab.netlify.app/" target="_blank" rel="noopener noreferrer">{{faro.link}}</a>
+      </div>
+    </article>
+    <article id="barby" class="timeline-item">
+      <header>
+        <p class="period">{{barby.period}}</p>
+        <h3>Barby Digital</h3>
+        <p>{{barby.type}}</p>
+      </header>
+      <div>
+        <p class="role">{{barby.role}}</p>
+        <ul>
+          <li><strong>{{barby.analysis}}</strong> {{barby.needs}}</li>
+          <li><strong>{{barby.design}}</strong> {{barby.web}}</li>
+          <li><strong>{{barby.quality}}</strong> {{barby.tests}}</li>
+          <li><strong>{{barby.maintenance}}</strong> {{barby.publish}}</li>
+        </ul>
+        <a href="https://barbydigital.com.ar/" target="_blank" rel="noopener noreferrer">{{barby.link}}</a>
+      </div>
+    </article>
+    <article class="timeline-item">
+      <header>
+        <p class="period">{{go.period}}</p>
+        <h3>GoTranscript</h3>
+        <p>{{go.type}}</p>
+      </header>
+      <div>
+        <p class="role">{{go.role}}</p>
+        <ul>
+          <li><strong>{{go.translation}}</strong> {{go.content}}</li>
+          <li><strong>{{go.review}}</strong> {{go.terms}}</li>
+        </ul>
+      </div>
+    </article>
+    <article class="timeline-item">
+      <header>
+        <p class="period">{{acercar.period}}</p>
+        <h3>Acercar Viajes</h3>
+        <p>Argentina</p>
+      </header>
+      <div>
+        <p class="role">{{acercar.role}}</p>
+        <ul>
+          <li>{{acercar.details}}</li>
+        </ul>
+      </div>
+    </article>
+    <article class="timeline-item">
+      <header>
+        <p class="period">{{salta.period}}</p>
+        <h3>Casa de Salta</h3>
+        <p>Ministerio de Turismo y Deportes de Salta</p>
+      </header>
+      <div>
+        <p class="role">{{salta.role}}</p>
+        <ul>
+          <li>{{salta.details}}</li>
+        </ul>
+      </div>
+    </article>
+    <article class="timeline-item">
+      <header>
+        <p class="period">{{itc.period}}</p>
+        <h3>ITC Promotion</h3>
+        <p>{{itc.location}}</p>
+      </header>
+      <div>
+        <p class="role">{{itc.role}}</p>
+        <ul>
+          <li>{{itc.selection}}</li>
+          <li>{{itc.logistics}}</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
