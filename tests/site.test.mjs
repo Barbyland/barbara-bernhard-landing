@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { measurementId } from '../i18n/publish.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(resolve(root, file), 'utf8').replaceAll('\r\n', '\n');
@@ -19,6 +20,16 @@ for (const locale of ['es-AR', 'en-US']) {
   const page = en ? 'en/index.html' : 'index.html';
   const url = domain + (en ? 'en/' : '');
   const html = read('dist/' + page);
+
+  test(locale + ' — local consent UI and deferred first-party scripts', () => {
+    assert.deepEqual(values(html, /<script src="[^"]*?([a-z]+\.js)\?[^"]+"/g), ['script.js', 'analytics.js']);
+    assert.ok(html.includes('data-measurement-id="' + measurementId(process.env) + '" defer'));
+    assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com|gtag\(/);
+    assert.deepEqual(values(html, /data-profile="([^"]+)"/g), ['traveltech', 'qa', 'business_analysis']);
+    assert.deepEqual(values(html, /data-consent="([^"]+)"/g), ['denied', 'granted', 'denied', 'granted']);
+    assert.match(html, /id="privacy-details" aria-labelledby="privacy-title"/);
+    assert.ok(html.includes('data-privacy-open aria-haspopup="dialog" hidden'));
+  });
 
   test(locale + ' — language, metadata and public routes', () => {
     assert.equal(html, read(page));
@@ -114,5 +125,13 @@ test('Only the expected public files are in dist, with exact filename case', () 
   assert.equal(files.filter(f => f.endsWith('.pdf')).length, 6);
   assert.ok(read('dist/robots.txt').includes('Sitemap: ' + domain + 'sitemap.xml'));
   assert.deepEqual(files.sort(), [...published].map(p => resolve(root, 'dist', p)).sort());
-  for (const file of ['styles.css', 'script.js']) assert.equal(read('dist/' + file), read(file));
+  for (const file of ['styles.css', 'script.js', 'analytics.js']) assert.equal(read('dist/' + file), read(file));
+});
+
+test('Only a Netlify production build receives a measurement ID', () => {
+  for (const context of ['dev', 'deploy-preview', 'branch-deploy', 'test', undefined]) {
+    assert.equal(measurementId({ NETLIFY: 'true', CONTEXT: context }), '');
+  }
+  assert.equal(measurementId({ CONTEXT: 'production' }), '');
+  assert.equal(measurementId({ NETLIFY: 'true', CONTEXT: 'production' }), 'G-TQ66BLYER8');
 });

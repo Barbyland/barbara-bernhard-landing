@@ -1,10 +1,15 @@
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
+// Los builds de revisión y desarrollo no reciben el destino de medición.
+export function measurementId(env) {
+  return env.NETLIFY === 'true' && env.CONTEXT === 'production' ? 'G-TQ66BLYER8' : '';
+}
+
 // Publicar solo las rutas que usan las páginas, incluso si el repositorio contiene CV anteriores.
 export function publish(root, pages, domain) {
   const output = join(root, 'dist');
-  const files = new Set(['styles.css', 'script.js', 'assets/stack/LICENSE.txt', '_redirects']);
+  const files = new Set(['styles.css', 'script.js', 'analytics.js', 'assets/stack/LICENSE.txt', '_redirects']);
   const generated = new Map(pages.map(({ file, html }) => [file, html]));
   const locations = [];
 

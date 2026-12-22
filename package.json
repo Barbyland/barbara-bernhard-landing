@@ -9,11 +9,13 @@
     "build": "node i18n/build.mjs",
     "check": "node i18n/build.mjs --check",
     "test": "node --test",
-    "lint": "node --check script.js && node --check i18n/build.mjs && node --check i18n/publish.mjs && node --check scripts/preview.mjs && node --check scripts/accessibility.mjs && html-validate dist/index.html dist/en/index.html",
+    "lint": "node --check script.js && node --check analytics.js && node --check i18n/build.mjs && node --check i18n/publish.mjs && node --check scripts/preview.mjs && node --check scripts/accessibility.mjs && node --check scripts/analytics-check.mjs && html-validate dist/index.html dist/en/index.html",
+    "test:analytics": "node scripts/analytics-check.mjs",
     "test:a11y": "node scripts/accessibility.mjs"
   },
   "devDependencies": {
     "html-validate": "11.29.0",
-    "pa11y": "10.0.0"
+    "pa11y": "10.0.0",
+    "puppeteer": "25.19.0"
   }
 }

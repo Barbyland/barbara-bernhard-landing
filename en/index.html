@@ -31,11 +31,23 @@
   <meta name="twitter:image:alt" content="Bárbara Bernhard’s portrait and professional focus areas in functional analysis, QA, test automation, web development and TravelTech.">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preload" href="../assets/barbara-bernhard.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="../styles.css?v=20261217-r1">
-  <script src="../script.js?v=20261217-r1" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261217-r2">
+  <script src="../script.js?v=20261217-r2" defer></script>
+  <script src="../analytics.js?v=1" data-measurement-id="" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Skip to content</a>
+
+  <aside id="privacy-notice" aria-labelledby="privacy-heading" hidden>
+    <div>
+      <strong id="privacy-heading">Privacy and analytics</strong>
+      <p>May I use Google Analytics cookies to measure visits and clicks? You can use the entire site without accepting. <button class="privacy-link" type="button" data-privacy-open aria-haspopup="dialog">Learn more</button></p>
+    </div>
+    <div class="privacy-choices">
+      <button type="button" data-consent="denied">Reject</button>
+      <button type="button" data-consent="granted">Accept</button>
+    </div>
+  </aside>
 
   <header class="site-header">
     <div class="container nav-wrap">
@@ -675,21 +687,21 @@
             <h3>TravelTech</h3>
             <p>I draw on 15 years in B2B travel operations and hands-on experience with international booking platforms to help travel agencies work more efficiently through process analysis and functional support.</p>
             <div class="resume-options">
-              <a href="../assets/Barbara_Bernhard_CV_TravelTech_EN_2026_Actualizado.pdf" download hreflang="en-US" aria-label="Download CV for TravelTech in English (PDF)">Download CV</a>
+              <a href="../assets/Barbara_Bernhard_CV_TravelTech_EN_2026_Actualizado.pdf" download data-profile="traveltech" hreflang="en-US" aria-label="Download CV for TravelTech in English (PDF)">Download CV</a>
             </div>
           </article>
           <article>
             <h3>QA &amp; Test Automation</h3>
             <p>I use functional testing and automated tests for web applications and APIs to identify defects, verify that requirements are met, and help improve software quality.</p>
             <div class="resume-options">
-              <a href="../assets/Barbara_Bernhard_CV_QA_EN_2026_Actualizado.pdf" download hreflang="en-US" aria-label="Download CV for QA &amp; Test Automation in English (PDF)">Download CV</a>
+              <a href="../assets/Barbara_Bernhard_CV_QA_EN_2026_Actualizado.pdf" download data-profile="qa" hreflang="en-US" aria-label="Download CV for QA &amp; Test Automation in English (PDF)">Download CV</a>
             </div>
           </article>
           <article data-download-label="Business Analyst">
             <h3>Business Analysis</h3>
             <p>I combine my experience with business processes and my technical training to identify user needs, document requirements, and verify that functional changes address those needs.</p>
             <div class="resume-options">
-              <a href="../assets/Barbara_Bernhard_CV_Business_Analyst_EN_2026_Actualizado.pdf" download hreflang="en-US" aria-label="Download CV for Business Analysis in English (PDF)">Download CV</a>
+              <a href="../assets/Barbara_Bernhard_CV_Business_Analyst_EN_2026_Actualizado.pdf" download data-profile="business_analysis" hreflang="en-US" aria-label="Download CV for Business Analysis in English (PDF)">Download CV</a>
             </div>
           </article>
         </div>
@@ -761,8 +773,25 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><span class="brand-mark" aria-hidden="true">BB</span><p>Bárbara Bernhard<br><span>TravelTech · QA &amp; Test Automation · Business Analysis · Web Development · Translation</span></p></div>
+      <button class="privacy-link" type="button" data-privacy-open aria-haspopup="dialog" hidden>Privacy preferences</button>
       <p>Buenos Aires, Argentina · <span id="year">2026</span></p>
     </div>
   </footer>
+  <dialog id="privacy-details" aria-labelledby="privacy-title">
+    <div class="privacy-top">
+      <h2 id="privacy-title">Privacy preferences</h2>
+      <form method="dialog"><button type="submit" class="privacy-link">Close</button></form>
+    </div>
+    <p id="privacy-status" data-granted="You accepted analytics cookies." data-denied="You rejected analytics cookies.">You haven’t chosen yet. Analytics is off.</p>
+    <p>I’m Bárbara Bernhard, the owner of this portfolio. With your permission, I use Google Analytics 4 to understand how visitors find the site, which projects they explore, and which CV and contact links they use in each language.</p>
+    <p>Google processes device information, IP addresses, and pseudonymous identifiers. It may process data outside your country. The _ga and _ga_TQ66BLYER8 cookies last up to 60 days. Aggregate reports may be retained longer. I don’t use this data for advertising.</p>
+    <p>I save your choice in this browser for 180 days. You can change it in the footer. Choosing Reject stops measurement and clears this site’s analytics cookies. It doesn’t erase data already sent.</p>
+    <p>To request access to your data, a correction, or deletion, email me at <a href="mailto:barby.bernhard@gmail.com">barby.bernhard@gmail.com</a>.</p>
+    <div class="privacy-choices">
+      <button type="button" data-consent="denied">Reject</button>
+      <button type="button" data-consent="granted">Accept</button>
+    </div>
+  </dialog>
+  <div class="visually-hidden" id="privacy-feedback" role="status"></div>
 </body>
 </html>

@@ -1,0 +1,4 @@
+<div class="privacy-choices">
+  <button type="button" data-consent="denied">{{privacy.reject}}</button>
+  <button type="button" data-consent="granted">{{privacy.accept}}</button>
+</div>

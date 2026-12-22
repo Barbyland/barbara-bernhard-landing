@@ -31,11 +31,20 @@
   <meta name="twitter:image:alt" content="{{meta.image}}">
   <link rel="icon" type="image/png" href="{{root}}assets/favicon.png">
   <link rel="preload" href="{{root}}assets/barbara-bernhard.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="{{root}}styles.css?v=20261217-r1">
-  <script src="{{root}}script.js?v=20261217-r1" defer></script>
+  <link rel="stylesheet" href="{{root}}styles.css?v=20261217-r2">
+  <script src="{{root}}script.js?v=20261217-r2" defer></script>
+  <script src="{{root}}analytics.js?v=1" data-measurement-id="{{measurementId}}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">{{nav.skip}}</a>
+
+  <aside id="privacy-notice" aria-labelledby="privacy-heading" hidden>
+    <div>
+      <strong id="privacy-heading">{{privacy.title}}</strong>
+      <p>{{privacy.summary}} <button class="privacy-link" type="button" data-privacy-open aria-haspopup="dialog">{{privacy.more}}</button></p>
+    </div>
+    {{partial.choices}}
+  </aside>
 
   <header class="site-header">
     <div class="container nav-wrap">
@@ -196,21 +205,21 @@
             <h3>TravelTech</h3>
             <p>{{cv.travel}}</p>
             <div class="resume-options">
-              <a href="{{root}}assets/Barbara_Bernhard_CV_TravelTech_{{cvLanguage}}_2026_Actualizado.pdf" download hreflang="{{locale}}" aria-label="{{cv.travelDownload}}">{{nav.download}}</a>
+              <a href="{{root}}assets/Barbara_Bernhard_CV_TravelTech_{{cvLanguage}}_2026_Actualizado.pdf" download data-profile="traveltech" hreflang="{{locale}}" aria-label="{{cv.travelDownload}}">{{nav.download}}</a>
             </div>
           </article>
           <article>
             <h3>QA &amp; Test Automation</h3>
             <p>{{cv.qa}}</p>
             <div class="resume-options">
-              <a href="{{root}}assets/Barbara_Bernhard_CV_QA_{{cvLanguage}}_2026_Actualizado.pdf" download hreflang="{{locale}}" aria-label="{{cv.qaDownload}}">{{nav.download}}</a>
+              <a href="{{root}}assets/Barbara_Bernhard_CV_QA_{{cvLanguage}}_2026_Actualizado.pdf" download data-profile="qa" hreflang="{{locale}}" aria-label="{{cv.qaDownload}}">{{nav.download}}</a>
             </div>
           </article>
           <article data-download-label="{{cv.analyst}}">
             <h3>{{cv.analysisTitle}}</h3>
             <p>{{cv.analysis}}</p>
             <div class="resume-options">
-              <a href="{{root}}assets/Barbara_Bernhard_CV_Business_Analyst_{{cvLanguage}}_2026_Actualizado.pdf" download hreflang="{{locale}}" aria-label="{{cv.analystDownload}}">{{nav.download}}</a>
+              <a href="{{root}}assets/Barbara_Bernhard_CV_Business_Analyst_{{cvLanguage}}_2026_Actualizado.pdf" download data-profile="business_analysis" hreflang="{{locale}}" aria-label="{{cv.analystDownload}}">{{nav.download}}</a>
             </div>
           </article>
         </div>
@@ -281,8 +290,22 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><span class="brand-mark" aria-hidden="true">BB</span><p>Bárbara Bernhard<br><span>{{footer.roles}}</span></p></div>
+      <button class="privacy-link" type="button" data-privacy-open aria-haspopup="dialog" hidden>{{privacy.manage}}</button>
       <p>Buenos Aires, Argentina · <span id="year">2026</span></p>
     </div>
   </footer>
+  <dialog id="privacy-details" aria-labelledby="privacy-title">
+    <div class="privacy-top">
+      <h2 id="privacy-title">{{privacy.manage}}</h2>
+      <form method="dialog"><button type="submit" class="privacy-link">{{privacy.close}}</button></form>
+    </div>
+    <p id="privacy-status" data-granted="{{privacy.granted}}" data-denied="{{privacy.denied}}">{{privacy.pending}}</p>
+    <p>{{privacy.purpose}}</p>
+    <p>{{privacy.storage}}</p>
+    <p>{{privacy.choice}}</p>
+    <p>{{privacy.rights}} <a href="mailto:barby.bernhard@gmail.com">barby.bernhard@gmail.com</a>.</p>
+    {{partial.choices}}
+  </dialog>
+  <div class="visually-hidden" id="privacy-feedback" role="status"></div>
 </body>
 </html>

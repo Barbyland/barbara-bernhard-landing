@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { publish } from './publish.mjs';
+import { measurementId, publish } from './publish.mjs';
 
 const rootDir = fileURLToPath(new URL('../', import.meta.url));
 const read = name => readFileSync(resolve(rootDir, name), 'utf8').replaceAll('\r\n', '\n');
@@ -34,6 +34,7 @@ const pages = ['es', 'en'].map(language => {
   const keys = new Set(Object.keys(messages));
   const config = {
     domain,
+    measurementId: measurementId(process.env),
     root: english ? '../' : './',
     cvLanguage: language.toUpperCase(),
     locale: english ? 'en-US' : 'es-AR',

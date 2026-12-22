@@ -11,6 +11,7 @@ function initLanguage() {
     if (locale === 'es-AR' && !location.search && !location.hash &&
         localStorage.getItem(preference) === 'en-US') {
       location.replace(document.querySelector('.language-switch [hreflang="en-US"]').href);
+      document.documentElement.dataset.redirecting = 'true';
     }
   } catch {
     // La navegación por URL sigue disponible si el navegador bloquea localStorage.

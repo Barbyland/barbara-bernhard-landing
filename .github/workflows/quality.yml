@@ -35,6 +35,11 @@ jobs:
           npm test
           npm run lint
 
+      - name: Verificar el consentimiento y los eventos con Google bloqueado
+        env:
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: npm run test:analytics
+
       - name: Iniciar servidor local
         shell: bash
         run: |

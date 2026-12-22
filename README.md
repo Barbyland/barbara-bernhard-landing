@@ -15,6 +15,7 @@ This bilingual portfolio connects 15 years in B2B travel operations with work in
 - Expandable responsibilities at Essential Travel, professional event photos and project galleries including FARO and Vialid.
 - Keyboard navigation, visible focus, a skip link, accessible image dialogs and support for reduced motion.
 - Responsive layouts and direct links to CVs, projects and full-size images even when JavaScript is unavailable.
+- Optional analytics with bilingual privacy controls and a persistent way to change the decision in the footer.
 
 ## Tech stack
 
@@ -38,7 +39,8 @@ Tools listed in the professional experience and technology sections describe Bá
 │   ├── es.json / en.json          Paired translation catalogs
 │   ├── build.mjs                  Rendering and translation checks
 │   └── publish.mjs                Production file selection and sitemap
-├── scripts/                       Local preview and accessibility checks
+├── scripts/                       Local preview, accessibility and offline analytics checks
+├── analytics.js                   Consent UI and direct Google tag integration
 ├── tests/site.test.mjs            Tests against the production output
 ├── index.html / en/index.html     Generated pages tracked in Git
 ├── script.js / styles.css         Browser behavior and presentation
@@ -63,12 +65,13 @@ Open [Spanish](http://127.0.0.1:4174/?lang=es) or [English](http://127.0.0.1:417
 
 ### Quality checks
 
-Run these from a second terminal in the repository. The browser check needs the local server above. Puppeteer normally downloads a compatible browser during installation. For an existing Chrome installation, set `PUPPETEER_EXECUTABLE_PATH` to its executable before running the browser check.
+Run these from a second terminal in the repository. Only the accessibility check needs the local server above. Puppeteer normally downloads a compatible browser during installation. For an existing Chrome installation, set `PUPPETEER_EXECUTABLE_PATH` to its executable before running the browser checks.
 
 ```sh
 npm run check
 npm test
 npm run lint
+npm run test:analytics
 npm run test:a11y
 npm audit
 ```
@@ -76,6 +79,7 @@ npm audit
 - `check` compares both tracked pages with their sources without rewriting the files.
 - `test` checks the built routes, metadata, fragments, image attributes, published file list and localized PDFs.
 - `lint` checks JavaScript syntax and validates both HTML pages.
+- `test:analytics` serves the build through Chrome request interception. It simulates the production origin, replaces the Google script with an inert response and checks the commands the site would send. No test hits reach Google. Set `GA_SCREENSHOTS` to an output directory outside the repository for optional previews.
 - `test:a11y` checks both languages at 375 and 1440 pixels. Inspect manual review findings, especially text over gradients. Automated results alone cannot establish WCAG conformance.
 
 ## Internationalization
@@ -83,6 +87,39 @@ npm audit
 Edit matching keys in [es.json](i18n/es.json) and [en.json](i18n/en.json). To introduce a label, add a key such as `project.summary` to both files and insert `{{project.summary}}` in the appropriate template. Keep HTML and links in the template. Translated values are escaped as text. The build checks for missing and unused translations.
 
 Spanish is served at `/` and English at `/en/`. The switcher remembers the selected language when local storage is available. The explicit Spanish link uses `/?lang=es` to override a remembered English preference. Keep section IDs identical across locales.
+
+## Analytics and privacy
+
+The [production build](i18n/publish.mjs) supplies the web stream ID `G-TQ66BLYER8` only with Netlify's `NETLIFY=true` and `CONTEXT=production`. [The local script](analytics.js) also requires the exact origin `https://barbara-bernhard.netlify.app` and explicit consent. The UI can be previewed locally. Preview deployments, localhost and other origins cannot load the tag, even with a saved preference. A domain change requires reviewing both gates, cookie scope and canonical URLs.
+
+This is [basic consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode). Until acceptance the site does not initialize a Google queue, load a Google script or buffer interactions. The direct Google tag uses Google's `www.googletagmanager.com/gtag/js` endpoint without a Tag Manager container. Only analytics storage is granted. Ad storage, ad user data, personalization and Google Signals stay disabled.
+
+The first-party preference `portfolio-analytics-v1` stores the choice and expiration for 180 days. With storage blocked, the choice only applies to the current document. The footer reopens the dialog. Withdrawal disables collection, clears the two first-party GA cookies and reloads the document if necessary. It cannot recall previous hits. The cookie lifetime is capped at 60 days without renewal. GA processes IP addresses and pseudonymous identifiers after consent. Review data transfers, retention and the bilingual notice before release.
+
+### Web stream checklist before release
+
+1. In **Admin → Data streams → Web**, verify the single portfolio stream and turn off [Enhanced measurement](https://support.google.com/analytics/answer/9216061?hl=en), including history changes, downloads and outbound clicks. Avoid additional tags or automatic events configured in the account. The site disables automatic [page views](https://developers.google.com/analytics/devguides/collection/ga4/views) and sends one per effective page after consent. GA manages sessions and other built-in events.
+2. Review data sharing, ad links, Google Signals and user-provided data collection. Keep advertising and user-provided data collection off. Enable [data redaction](https://support.google.com/analytics/answer/13544947?hl=en) for email and sensitive parameters. Set [event data retention](https://support.google.com/analytics/answer/7667196?hl=en) to two months and review the reset setting separately from the cookie lifetime.
+3. In **Admin → Data display → Custom definitions → Create custom dimension**, choose **Event** scope. Create one dimension for each of the seven exact parameter names below. Use a readable display name and save each one. [Custom dimensions guide](https://support.google.com/analytics/answer/14240153?hl=en).
+
+| Event | Event-scoped parameters |
+| --- | --- |
+| All four events | `site_language` (es or en, based on the page) |
+| `page_view` | Built-in page location and referrer only in addition to the shared language |
+| `cv_download_click` | `cv_profile` (traveltech, qa, business_analysis), `cv_language` (es, en), `placement` (header, profiles, contact) |
+| `project_interaction` | `project_id` (stable project ID), `action_type` (evidence, demo, repository, internal_link), `placement` |
+| `contact_click` | `channel` (linkedin, github, email), `placement` (hero, contact) |
+
+Register `placement` once. Review the allowlist when adding projects. Clicks show intent only. Direct PDF visits, menu expansion, zoom and personal photos are outside these events. No User-ID, click text, destination URLs or email addresses are included in custom parameters. Page location is restricted to the two canonical paths. Only recognized referrer origins and campaign values are forwarded. For example, use `?utm_source=linkedin&utm_medium=social&utm_campaign=portfolio` and check session source/medium in **Reports → Acquisition → Traffic acquisition**. Never put personal data in links.
+
+### Verifying delivery after authorization
+
+Use [DebugView](https://support.google.com/analytics/answer/7201382?hl=en) in **Admin → Data display**. Prefer a separately authorized test stream and isolated build for live integration tests. Regular preview builds intentionally stay offline. For an approved live check, review the [developer traffic filter](https://support.google.com/analytics/answer/13296662?hl=en) first and enable debugging for just the test browser with Tag Assistant. Do not ship `debug_mode` or a query-string bypass.
+
+1. Start with a fresh browser profile and no debugging extension. Inspect Network and storage before a decision, after rejection and after reload. Expect no Google tag, collection requests or GA cookies.
+2. In a separate debug session, accept, select the test device in DebugView and inspect one `page_view` per load. Check automatic `session_start` for a new session. Switch ES/EN, reload and follow anchors. Inspect the actual collection payloads for clean location and referrer, safe campaign values and absent personal data, including automatically added fields.
+3. Check the six CVs from all three locations, evidence, demos, repositories, internal links and each contact channel. Match each click to a single event with the fields above. Check for duplicate automatic events before marking `cv_download_click` as a key event.
+4. Disconnect the debugger. Withdraw permission from the footer. Verify the cookies disappear, the page reloads and no further tag or collection requests occur. Check again after switching languages. Investigate any unexpected transmissions before release.
 
 ## CV management
 
