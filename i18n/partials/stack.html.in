@@ -1,0 +1,96 @@
+<section id="stack" class="section" aria-labelledby="stack-title">
+  <div class="container">
+    <h2 id="stack-title">{{stack.title}}</h2>
+    <div class="stack-list">
+      <section>
+        <h3>{{stack.professional}}</h3>
+        <dl>
+          <dt>{{stack.travel}}</dt>
+          <dd>{{stack.tools}}</dd>
+          <dt>{{stack.content}}</dt>
+          <dd>
+            <ul class="stack-brands stack-platforms">
+              <li>{{logo.wordpress}}WordPress</li>
+              <li>{{logo.mailchimp}}Mailchimp</li>
+            </ul>
+            <p>{{stack.cms}} <a href="#essential">Essential Travel</a>. {{stack.mail}}</p>
+          </dd>
+          <dt>{{stack.freelance}}</dt>
+          <dd>
+            <ul class="stack-brands stack-pairs">
+              <li>{{logo.html5}}HTML5</li>
+              <li>{{logo.css3}}CSS3</li>
+              <li>{{logo.javascript}}JavaScript</li>
+              <li>{{logo.github}}GitHub</li>
+            </ul>
+            <p>{{stack.sites}} <a href="#barby">Barby Digital</a>. {{stack.publish}}</p>
+          </dd>
+          <dt>{{stack.translation}}</dt>
+          <dd>{{stack.languages}}</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>{{stack.projects}}</h3>
+        <dl>
+          <dt>{{stack.analysis}}</dt>
+          <dd>
+            <ul class="stack-brands">
+              <li>{{logo.figma}}Figma</li>
+            </ul>
+            <p>{{stack.management}} <a href="#qa-portfolio">QA Portfolio</a>.</p>
+          </dd>
+          <dt>{{stack.qa}}</dt>
+          <dd>
+            <ul class="stack-brands stack-pairs">
+              <li>{{logo.python}}Python</li>
+              <li>{{logo.selenium}}Selenium</li>
+              <li>{{logo.pytest}}Pytest</li>
+              <li>{{logo.postman}}Postman</li>
+            </ul>
+            <p>{{stack.automation}} <a href="#experiencia-faro">FARO</a>. {{stack.framework}} <a href="#automation">{{stack.frameworkLink}}</a>.</p>
+          </dd>
+          <dt>{{stack.version}}</dt>
+          <dd>
+            <ul class="stack-brands">
+              <li>{{logo.git}}Git</li>
+              <li>{{logo.githubactions}}GitHub Actions</li>
+            </ul>
+            <p>{{stack.deploy}}</p>
+          </dd>
+          <dt>{{stack.ai}}</dt>
+          <dd>{{stack.aiTools}}</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>{{stack.learning}}</h3>
+        <dl>
+          <dt>{{stack.software}}</dt>
+          <dd>{{stack.testing}}</dd>
+          <dt>{{stack.data}}</dt>
+          <dd>
+            <ul class="stack-brands">
+              <li>{{logo.mysql}}MySQL</li>
+            </ul>
+            <p>{{stack.databases}}</p>
+          </dd>
+          <dt>{{stack.front}}</dt>
+          <dd>
+            <ul class="stack-brands">
+              <li class="stack-react">{{logo.react}}React</li>
+            </ul>
+            <p>{{stack.frontTools}}</p>
+          </dd>
+          <dt>{{stack.back}}</dt>
+          <dd>
+            <ul class="stack-brands">
+              <li>{{logo.java}}Java</li>
+              <li>{{logo.nodejs}}Node.js</li>
+            </ul>
+            <p>{{stack.backTools}} <a href="#diario">Mi Diario de Carreras</a>.</p>
+          </dd>
+        </dl>
+      </section>
+    </div>
+    <p class="stack-tools"><strong>{{stack.productivity}}</strong> {{stack.general}}</p>
+  </div>
+</section>

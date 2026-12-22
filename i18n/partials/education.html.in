@@ -1,0 +1,73 @@
+<section id="formacion" class="section education" aria-labelledby="formacion-title">
+  <div class="container education-grid">
+    <h2 id="formacion-title">{{education.title}}</h2>
+    <div class="education-list">
+      <article>
+        <time datetime="2026-12">{{education.december}}</time>
+        <div><h3>{{education.ads}}</h3><span>Academia BA Emprende</span></div>
+      </article>
+      <article>
+        <time datetime="2026">2026</time>
+        <div><h3>Automation Testing</h3><span>Agencia de Habilidades para el Futuro / GCBA</span></div>
+      </article>
+      <article>
+        <time datetime="2026-02">{{education.february}}</time>
+        <div><h3>{{education.bi}}</h3><span>Talento Tech, Agencia de Habilidades para el Futuro, GCBA</span></div>
+      </article>
+      <article>
+        <span class="study-period">2024–2025</span>
+        <div><h3 lang="es-AR">Tecnicatura Superior en Programación</h3><span>{{education.programming}}</span></div>
+      </article>
+      <article>
+        <time datetime="2025">2025</time>
+        <div><h3>{{education.qa}}</h3><span>Agencia de Habilidades para el Futuro / GCBA</span></div>
+      </article>
+      <article>
+        <time datetime="2025">2025</time>
+        <div><h3>{{education.assistant}}</h3><span>TECLAB</span></div>
+      </article>
+      <article>
+        <time datetime="2025-03">{{education.march}}</time>
+        <div><h3>{{education.python}}</h3><span>Talento Tech, GCBA</span></div>
+      </article>
+      <article>
+        <time datetime="2022">2022</time>
+        <div><h3>{{education.web}}</h3><span>Coderhouse</span></div>
+      </article>
+      <article>
+        <time datetime="2022">2022</time>
+        <div><h3>JavaScript</h3><span>Coderhouse</span></div>
+      </article>
+      <article>
+        <time datetime="2021">2021</time>
+        <div><h3>{{education.marketing}}</h3><span>Google Actívate</span></div>
+      </article>
+      <article>
+        <span class="study-period">2005–2013</span>
+        <div><h3 lang="es-AR">Licenciatura en Turismo</h3><span>{{education.tourism}}</span></div>
+      </article>
+      <article>
+        <time datetime="2007-03">{{education.worldspanDate}}</time>
+        <div><h3>{{education.worldspan}}</h3><span>Buenos Aires</span></div>
+      </article>
+    </div>
+  </div>
+  <section id="idiomas" class="container languages" aria-labelledby="idiomas-title">
+    <h2 id="idiomas-title">{{languages.title}}</h2>
+    <ul>
+      <li><strong>{{languages.spanish}}</strong><span>{{languages.native}}</span></li>
+      <li><strong>{{languages.german}}</strong><span>{{languages.advanced}}</span></li>
+      <li><strong>{{languages.english}}</strong><span>{{languages.intermediate}}</span></li>
+      <li><strong>{{languages.portuguese}}</strong><span>{{languages.intermediate}}</span></li>
+    </ul>
+    <div class="german-studies">
+      <h3>{{languages.germanStudy}}</h3>
+      <dl>
+        <dt><time datetime="2005">2005</time></dt>
+        <dd>{{languages.goethe}}</dd>
+        <dt><time datetime="2004">2004</time></dt>
+        <dd>{{languages.university}}</dd>
+      </dl>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="{{locale}}">
+<head>
+  <meta charset="utf-8">
+  <!-- Generado con node i18n/build.mjs. Editar la plantilla y los idiomas en i18n/. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <meta name="theme-color" content="#1a2d44">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="es-AR" href="{{domain}}">
+  <link rel="alternate" hreflang="en-US" href="{{domain}}en/">
+  <link rel="alternate" hreflang="x-default" href="{{domain}}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta property="og:locale:alternate" content="{{otherLocale}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:site_name" content="Bárbara Bernhard">
+  <meta property="og:title" content="{{meta.title}}">
+  <meta property="og:description" content="{{meta.preview}}">
+  <meta property="og:image" content="{{domain}}assets/barbara-bernhard-share-v4.jpg">
+  <meta property="og:image:secure_url" content="{{domain}}assets/barbara-bernhard-share-v4.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{meta.image}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{meta.title}}">
+  <meta name="twitter:description" content="{{meta.preview}}">
+  <meta name="twitter:image" content="{{domain}}assets/barbara-bernhard-share-v4.jpg">
+  <meta name="twitter:image:alt" content="{{meta.image}}">
+  <link rel="icon" type="image/png" href="{{root}}assets/favicon.png">
+  <link rel="preload" href="{{root}}assets/barbara-bernhard.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="{{root}}styles.css?v=20261217-r1">
+  <script src="{{root}}script.js?v=20261217-r1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">{{nav.skip}}</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="{{nav.brand}}">
+        <span class="brand-mark" aria-hidden="true">BB</span>
+        <span class="brand-name">Bárbara Bernhard</span>
+      </a>
+      <a class="menu-button" href="#menu-principal">
+        {{nav.menu}} <span class="menu-lines" aria-hidden="true"></span>
+      </a>
+      <nav id="menu-principal" class="main-nav" aria-label="{{nav.label}}">
+        <a href="#inicio">{{nav.home}}</a>
+        <a href="#perfil">{{nav.profile}}</a>
+        <a href="#competencias">{{nav.skills}}</a>
+        <a href="#experiencia">{{nav.experience}}</a>
+        <a href="#proyectos">{{nav.projects}}</a>
+        <a href="#stack">{{nav.stack}}</a>
+        <a href="#formacion">{{nav.education}}</a>
+        <a href="#contacto">{{nav.contact}}</a>
+      </nav>
+      <nav class="language-switch" aria-label="{{nav.language}}">
+        <a href="{{root}}?lang=es" lang="es-AR" hreflang="es-AR" aria-label="Español"{{activeES}}>ES</a>
+        <a href="{{root}}en/" lang="en-US" hreflang="en-US" aria-label="English"{{activeEN}}>EN</a>
+      </nav>
+      <a class="button cv-trigger" href="#cv" aria-label="{{nav.download}}"><span>{{nav.download}}</span></a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-name">
+          <p class="eyebrow">{{hero.eyebrow}}</p>
+          <h1 id="hero-title">Bárbara<br><span>Bernhard</span></h1>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-frame">
+            <img src="{{root}}assets/barbara-bernhard.webp" alt="{{hero.portrait}}" width="900" height="900" fetchpriority="high" decoding="sync">
+          </div>
+          <div class="portrait-note">
+            <strong>15</strong>
+            <span>{{hero.years}}<br>{{hero.reservations}}</span>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <p class="hero-role">{{hero.role}}</p>
+          <p class="hero-qualification">{{hero.degrees}}</p>
+          <p class="hero-lead">{{hero.lead}}</p>
+          <div class="specialties" role="group" aria-label="{{hero.specialties}}">
+            <a href="#essential" aria-label="{{hero.travelLink}}">TravelTech</a>
+            <a href="#automation" aria-label="{{hero.qaLink}}">QA &amp; Test Automation</a>
+            <a href="#vialid" aria-label="{{hero.analysisLink}}">{{hero.analysis}}</a>
+          </div>
+          <div class="socials">
+            {{partial.social}}
+          </div>
+        </div>
+      </div>
+      <ul class="container proof-strip" aria-label="{{hero.focus}}">
+        <li>{{hero.rules}}</li>
+        <li>{{hero.quality}}</li>
+        <li>{{hero.experience}}</li>
+      </ul>
+    </section>
+
+    <section id="perfil" class="section" aria-labelledby="perfil-title">
+      <div class="container intro-grid">
+        <h2 id="perfil-title">{{profile.title}}</h2>
+        <div class="intro-copy">
+          <p>{{profile.bio}}</p>
+          <p>{{profile.work}}</p>
+          <p>{{profile.training}}</p>
+          <p class="citizenship">{{profile.citizenship}}</p>
+        </div>
+        <blockquote>{{profile.goal}}</blockquote>
+      </div>
+    </section>
+
+    <section id="competencias" class="container section" aria-labelledby="especialidades-title">
+      <h2 id="especialidades-title">{{skills.title}}</h2>
+      <div class="skills">
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="2.5" width="8" height="5.5" rx="1.3"/><path d="M12 8v4M5.5 15.5V12h13v3.5"/><rect x="2" y="15.5" width="7" height="6" rx="1.3"/><rect x="15" y="15.5" width="7" height="6" rx="1.3"/></svg>
+            {{skills.analysisTitle}}
+          </h3>
+          <p>{{skills.analysis}}</p>
+          <a href="#essential">Essential Travel</a> · <a href="#vialid">Vialid</a> · <a href="#barby">Barby Digital</a>
+        </article>
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="2" width="15" height="16" rx="4"/><path d="M4.5 11h15M12 5.5V11M5 5.5h14M8 18l-3 4m11-4 3 4M7 21h10M8 14.5h.5m7 0h.5"/></svg>
+            {{skills.travelTitle}}
+          </h3>
+          <p>{{skills.travel}}</p>
+          <a href="#essential">{{skills.travelLink}}</a>
+        </article>
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="m15.5 15.5 6 6M6.8 10.2l2.2 2.2 4.4-4.7"/></svg>
+            {{skills.qaTitle}}
+          </h3>
+          <p>{{skills.qa}}</p>
+          <a href="#faro">FARO</a> · <a href="#qa-portfolio">QA Portfolio</a> · <a href="#essential">{{skills.platforms}}</a>
+        </article>
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10a9 9 0 0 1 15.6-4.1L21 8m0-5v5h-5M21 14a9 9 0 0 1-15.6 4.1L3 16m0 5v-5h5"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>
+            {{skills.automationTitle}}
+          </h3>
+          <p>{{skills.automation}}</p>
+          <a href="#automation">{{skills.automationLink}}</a>
+        </article>
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="20" height="17" rx="2"/><path d="M2 8h20M5.5 5.75h.1m2.9 0h.1M8 12l-2.5 2.3L8 16.5m8-4.5 2.5 2.3-2.5 2.2m-3-6-2 7"/></svg>
+            {{skills.webTitle}}
+          </h3>
+          <p>{{skills.web}}</p>
+          <a href="#barby">Barby Digital</a> · <a href="#diario">Mi Diario de Carreras</a> · <a href="#essential">Essential Travel</a>
+        </article>
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 2.5H6A2 2 0 0 0 4 4.5v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13.5 2.5V9H20M8 9h2m-2 4h8m-8 4h6"/></svg>
+            {{skills.supportTitle}}
+          </h3>
+          <p>{{skills.support}}</p>
+          <a href="#essential">Essential Travel</a> · <a href="#experiencia-faro">{{skills.faroLink}}</a>
+        </article>
+      </div>
+    </section>
+
+    {{partial.experience}}
+
+    {{partial.projects}}
+
+    <dialog class="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-bar">
+        <h2 id="viewer-title">{{viewer.title}}</h2>
+        <form method="dialog"><button class="button" type="submit">{{viewer.close}}</button></form>
+      </div>
+      <div class="viewer-image" id="viewer-image"></div>
+      <div class="viewer-actions" data-original="{{viewer.original}}" data-photo="{{viewer.tab}}">
+        <button class="viewer-zoom" data-fit="{{viewer.fit}}" type="button" aria-controls="viewer-image" hidden>{{viewer.zoom}}</button>
+      </div>
+    </dialog>
+
+    {{partial.stack}}
+
+    {{partial.education}}
+
+    <section id="cv" class="section resumes" aria-labelledby="cv-title">
+      <div class="container">
+        <h2 id="cv-title">{{cv.title}}</h2>
+        <p>{{cv.lead}}</p>
+        <div class="resume-grid">
+          <article>
+            <h3>TravelTech</h3>
+            <p>{{cv.travel}}</p>
+            <div class="resume-options">
+              <a href="{{root}}assets/Barbara_Bernhard_CV_TravelTech_{{cvLanguage}}_2026_Actualizado.pdf" download hreflang="{{locale}}" aria-label="{{cv.travelDownload}}">{{nav.download}}</a>
+            </div>
+          </article>
+          <article>
+            <h3>QA &amp; Test Automation</h3>
+            <p>{{cv.qa}}</p>
+            <div class="resume-options">
+              <a href="{{root}}assets/Barbara_Bernhard_CV_QA_{{cvLanguage}}_2026_Actualizado.pdf" download hreflang="{{locale}}" aria-label="{{cv.qaDownload}}">{{nav.download}}</a>
+            </div>
+          </article>
+          <article data-download-label="{{cv.analyst}}">
+            <h3>{{cv.analysisTitle}}</h3>
+            <p>{{cv.analysis}}</p>
+            <div class="resume-options">
+              <a href="{{root}}assets/Barbara_Bernhard_CV_Business_Analyst_{{cvLanguage}}_2026_Actualizado.pdf" download hreflang="{{locale}}" aria-label="{{cv.analystDownload}}">{{nav.download}}</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="intereses" class="section interests" aria-labelledby="intereses-title">
+      <div class="container interests-inner">
+        <div>
+          <h2 id="intereses-title">{{interests.title}}</h2>
+          <p>{{interests.description}} <a href="#diario">Mi Diario de Carreras</a>.</p>
+          <ul>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="15.5" cy="3.7" r="1.8"/>
+                <path d="m5 10 3-3 5 1 3 4h4M13 8l-3.5 6 5.5 2.5 2 5M9.5 14 7 18H2"/>
+              </svg>
+              Running
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="5" cy="16.5" r="3.8"/>
+                <circle cx="19" cy="16.5" r="3.8"/>
+                <path d="m5 16.5 4-7 3 7H5Zm7 0L16.5 9 9 9.5 8 7M6 7h4M19 16.5 15.5 5H19"/>
+              </svg>
+              {{interests.cycling}}
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M21 3c-1-1-2.5-.7-3.6.4L13 8 4 6 2 8l7 4-4 5-2.5-.5L1.5 18 6 22.5l1.5-1L7 19l5-4 4 7 2-2-2-9 4.6-4.4C21.7 5.5 22 4 21 3Z"/>
+              </svg>
+              {{interests.travel}}
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              {{interests.photo}}
+            </li>
+          </ul>
+        </div>
+        <img src="{{root}}assets/carrera-champaqui.jpg" alt="{{interests.alt}}" width="911" height="607" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section id="contacto" class="section contact" aria-labelledby="contacto-title">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow">{{nav.contact}}</p>
+          <h2 id="contacto-title">{{contact.title}}</h2>
+        </div>
+        <div>
+          <p>{{contact.lead}}</p>
+          <p>{{contact.details}}</p>
+          <div class="socials">
+            <a class="button" href="mailto:barby.bernhard@gmail.com">{{contact.email}}</a>
+            {{partial.social}}
+          </div>
+          <div class="downloads" role="group" aria-label="{{cv.downloadGroup}}">
+            <a href="#cv">{{cv.choose}}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><span class="brand-mark" aria-hidden="true">BB</span><p>Bárbara Bernhard<br><span>{{footer.roles}}</span></p></div>
+      <p>Buenos Aires, Argentina · <span id="year">2026</span></p>
+    </div>
+  </footer>
+</body>
+</html>

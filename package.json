@@ -1,0 +1,19 @@
+{
+  "name": "barbara-bernhard-landing",
+  "private": true,
+  "engines": {
+    "node": ">=24.8.0"
+  },
+  "scripts": {
+    "start": "node scripts/preview.mjs",
+    "build": "node i18n/build.mjs",
+    "check": "node i18n/build.mjs --check",
+    "test": "node --test",
+    "lint": "node --check script.js && node --check i18n/build.mjs && node --check i18n/publish.mjs && node --check scripts/preview.mjs && node --check scripts/accessibility.mjs && html-validate dist/index.html dist/en/index.html",
+    "test:a11y": "node scripts/accessibility.mjs"
+  },
+  "devDependencies": {
+    "html-validate": "11.29.0",
+    "pa11y": "10.0.0"
+  }
+}
