@@ -18,8 +18,8 @@
   <meta property="og:site_name" content="Bárbara Bernhard">
   <meta property="og:title" content="{{meta.title}}">
   <meta property="og:description" content="{{meta.preview}}">
-  <meta property="og:image" content="{{domain}}assets/barbara-bernhard-share-v4.jpg">
-  <meta property="og:image:secure_url" content="{{domain}}assets/barbara-bernhard-share-v4.jpg">
+  <meta property="og:image" content="{{domain}}assets/barbara-bernhard-share-v5.jpg">
+  <meta property="og:image:secure_url" content="{{domain}}assets/barbara-bernhard-share-v5.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{meta.title}}">
   <meta name="twitter:description" content="{{meta.preview}}">
-  <meta name="twitter:image" content="{{domain}}assets/barbara-bernhard-share-v4.jpg">
+  <meta name="twitter:image" content="{{domain}}assets/barbara-bernhard-share-v5.jpg">
   <meta name="twitter:image:alt" content="{{meta.image}}">
   <link rel="icon" type="image/png" href="{{root}}assets/favicon.png">
   <link rel="preload" href="{{root}}assets/barbara-bernhard.webp" as="image" type="image/webp" fetchpriority="high">

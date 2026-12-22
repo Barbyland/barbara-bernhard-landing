@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempDisposableSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { measurementId } from '../i18n/publish.mjs';
+import { measurementId, publish } from '../i18n/publish.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(resolve(root, file), 'utf8').replaceAll('\r\n', '\n');
@@ -12,6 +13,9 @@ const files = readdirSync(resolve(root, 'dist'), { recursive: true, withFileType
   .map(entry => resolve(entry.parentPath, entry.name));
 const domain = 'https://barbara-bernhard.netlify.app/';
 const published = new Set(['index.html', 'en/index.html', 'robots.txt', 'sitemap.xml', 'assets/stack/LICENSE.txt', '_redirects']);
+const previousShare = 'assets/barbara-bernhard-share-v4.jpg';
+const currentShare = 'assets/barbara-bernhard-share-v5.jpg';
+published.add(previousShare);
 const pdfs = new Set();
 const values = (html, pattern) => Array.from(html.matchAll(pattern), match => match[1]);
 
@@ -20,6 +24,30 @@ for (const locale of ['es-AR', 'en-US']) {
   const page = en ? 'en/index.html' : 'index.html';
   const url = domain + (en ? 'en/' : '');
   const html = read('dist/' + page);
+
+  test(locale + ' — static Open Graph and Twitter Card metadata', () => {
+    const head = html.split('</head>')[0];
+    const fields = [...head.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]+)">/g)];
+    const meta = Object.fromEntries(fields.map(([, key, value]) => [key, value]));
+    assert.equal(Object.keys(meta).length, fields.length);
+    assert.equal(meta['og:type'], 'website');
+    assert.equal(meta['og:url'], url);
+    assert.equal(meta['og:locale:alternate'], en ? 'es_AR' : 'en_US');
+    assert.equal(meta['og:title'], 'Bárbara Bernhard | TravelTech, QA ' +
+      (en ? '&amp; Business Analysis' : 'y Análisis Funcional'));
+    assert.ok(meta['og:description']?.includes('B2B'));
+    assert.ok(meta['og:image:alt']?.includes('Bárbara Bernhard'));
+    assert.equal(meta['og:image:type'], 'image/jpeg');
+    assert.equal(meta['og:image:width'], '1200');
+    assert.equal(meta['og:image:height'], '630');
+    assert.equal(meta['twitter:card'], 'summary_large_image');
+    for (const key of ['title', 'description', 'image:alt']) assert.equal(meta['twitter:' + key], meta['og:' + key]);
+    for (const key of ['og:image', 'og:image:secure_url', 'twitter:image']) assert.equal(meta[key], domain + currentShare);
+    for (const [lang, path] of [['es-AR', ''], ['en-US', 'en/'], ['x-default', '']]) {
+      assert.ok(head.includes('hreflang="' + lang + '" href="' + domain + path + '"'));
+    }
+    assert.doesNotMatch(head, /deploy-preview-|localhost|127\.0\.0\.1|share-v4/);
+  });
 
   test(locale + ' — local consent UI and deferred first-party scripts', () => {
     assert.deepEqual(values(html, /<script src="[^"]*?([a-z]+\.js)\?[^"]+"/g), ['script.js', 'analytics.js']);
@@ -125,7 +153,36 @@ test('Only the expected public files are in dist, with exact filename case', () 
   assert.equal(files.filter(f => f.endsWith('.pdf')).length, 6);
   assert.ok(read('dist/robots.txt').includes('Sitemap: ' + domain + 'sitemap.xml'));
   assert.deepEqual(files.sort(), [...published].map(p => resolve(root, 'dist', p)).sort());
+  for (const image of [currentShare, previousShare]) {
+    assert.ok(readFileSync(resolve(root, 'dist', image)).equals(readFileSync(resolve(root, image))));
+  }
   for (const file of ['styles.css', 'script.js', 'analytics.js']) assert.equal(read('dist/' + file), read(file));
+});
+
+test('Netlify isolates only the pre-existing configuration and preserves strict output validation', t => {
+  const temp = mkdtempDisposableSync(resolve(tmpdir(), 'portfolio-publish-'));
+  t.after(() => temp.remove());
+  const dir = temp.path;
+  const site = resolve(dir, 'dist');
+  mkdirSync(site);
+  mkdirSync(resolve(dir, 'assets/stack'), { recursive: true });
+  for (const name of ['styles.css', 'script.js', 'analytics.js', 'assets/stack/LICENSE.txt', '_redirects', previousShare]) {
+    writeFileSync(resolve(dir, name), 'fixture');
+  }
+  const build = env => publish(dir, [], domain, env);
+  writeFileSync(resolve(dir, 'netlify.toml'), 'root config');
+  writeFileSync(resolve(site, 'netlify.toml'), 'residual config');
+  assert.throws(() => build({}), /Archivo inesperado en dist/);
+  const env = { NETLIFY: 'true', CONTEXT: 'deploy-preview' };
+  build(env);
+  assert.equal(existsSync(resolve(site, 'netlify.toml')), false);
+  assert.equal(read(resolve(dir, 'netlify.toml')), 'root config');
+  const backup = readdirSync(dir).find(file => /^netlify-config-.*\.tmp$/.test(file));
+  assert.equal(read(resolve(dir, backup)), 'residual config');
+  build(env);
+  writeFileSync(resolve(site, '.env'), 'private fixture');
+  assert.throws(() => build(env), /Archivo inesperado en dist/);
+  assert.equal(read(resolve(site, '.env')), 'private fixture');
 });
 
 test('Only a Netlify production build receives a measurement ID', () => {

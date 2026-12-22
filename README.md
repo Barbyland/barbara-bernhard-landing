@@ -148,6 +148,10 @@ For a technology logo, review the SVG, source and usage terms, record the attrib
 
 ## Deployment
 
+Keep `netlify.toml` at the repository root. If Netlify supplies a regular `dist/netlify.toml` before rendering, the build moves it to a unique ignored backup outside the publish directory. Local builds reject it. The public file list stays strict in both environments, including checks for unexpected files and links.
+
+Both languages use the same 1200 × 630 JPEG in their static Open Graph and Twitter tags. The previous v4 URL remains available for cached cards. Use a new filename for each revision. Preview metadata intentionally points to production, so test the same asset path on the preview host and recheck social crawlers after release.
+
 [Netlify configuration](netlify.toml) runs `node i18n/build.mjs && node --test` and publishes only `dist/`. The build includes referenced assets, the six current PDFs, third-party notices, `robots.txt` and a two-page sitemap. The English route uses its own index file. PDF responses request download and cache revalidation.
 
 The [quality workflow](.github/workflows/quality.yml) checks pull requests, pushes to `main` and manual runs. It does not deploy. Confirm the connected Netlify site and production branch before an approved release. Check both public routes, the sitemap, share image and downloaded PDFs after release.
