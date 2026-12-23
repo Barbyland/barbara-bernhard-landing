@@ -180,16 +180,15 @@ function initViewer() {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const media = link.querySelector('.fit-frame, img')?.cloneNode(true) ?? new Image();
-      const image = media.querySelector('img') || media;
+      const image = link.querySelector('img')?.cloneNode(true) ?? new Image();
       if (link.dataset.alt) image.alt = link.dataset.alt;
       image.loading = 'eager';
       image.src = link.href;
       fitPhoto();
       zoom.hidden = !link.closest('.event-photos, .featured');
-      original.textContent = link.closest('.event-photos') && media === image
+      original.textContent = link.closest('.event-photos')
         ? actions.dataset.photo : actions.dataset.original;
-      frame.replaceChildren(media);
+      frame.replaceChildren(image);
       viewer.querySelector('h2').textContent = link.dataset.title;
       original.href = link.href;
       if (!original.isConnected) actions.append(original);

@@ -67,10 +67,8 @@
             <figcaption>{{events.booth}}</figcaption>
           </figure>
           <figure>
-            <a href="{{root}}assets/fit_2026.webp" data-title="{{events.fit}}" aria-label="{{events.fitExpand}}">
-              <span class="fit-frame">
-                <img src="{{root}}assets/fit_2026-mini.webp" width="800" height="450" alt="{{events.fitAlt}}" loading="lazy" decoding="async">
-              </span>
+            <a href="{{root}}assets/fit-2026.jpg" data-title="{{events.fit}}" aria-label="{{events.fitExpand}}">
+              <img src="{{root}}assets/fit-2026.jpg" width="630" height="509" alt="{{events.fitAlt}}" loading="lazy" decoding="async">
             </a>
             <figcaption>FIT América Latina 2026</figcaption>
           </figure>
