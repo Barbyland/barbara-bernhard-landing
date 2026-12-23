@@ -121,6 +121,18 @@ Use [DebugView](https://support.google.com/analytics/answer/7201382?hl=en) in **
 3. Check the six CVs from all three locations, evidence, demos, repositories, internal links and each contact channel. Match each click to a single event with the fields above. Check for duplicate automatic events before marking `cv_download_click` as a key event.
 4. Disconnect the debugger. Withdraw permission from the footer. Verify the cookies disappear, the page reloads and no further tag or collection requests occur. Check again after switching languages. Investigate any unexpected transmissions before release.
 
+## Quality assurance, testing and deployment — documented incident
+
+A real production incident during the bilingual GA4 launch was diagnosed, fixed and verified in [Pull Request #4](https://github.com/Barbyland/barbara-bernhard-landing/pull/4) ([QA case study and validation notes](https://github.com/Barbyland/barbara-bernhard-landing/pull/4#issuecomment-7976309471)).
+
+- **Problem and root cause:** the production Measurement ID differed from the intended GA4 data stream; a stale cookie identifier in the regression test caused consent-withdrawal assertions to fail after the ID correction.
+- **Fix:** corrected the production configuration, bilingual privacy text and documentation; regenerated both pages; updated the automated cookie test to derive its name from the configured ID.
+- **Regression:** 14 Node.js tests passed. An offline/intercepted browser test verified 39 analytics events per language (78 total), consent acceptance, rejection and withdrawal, cookie removal, language redirection and URL filtering.
+- **Accessibility:** automated checks reported zero errors for tested ES/EN mobile and desktop viewports; the reported color-contrast cases still require manual review.
+- **Delivery:** GitHub PR checks passed; the change was merged into `main` and published on Netlify. A GA4 Realtime smoke test confirmed receipt of `page_view`, `project_interaction` and `cv_download_click` in the intended property.
+
+The 78 browser-test events were intercepted and **were not sent to Google**. The live smoke test confirms event reception, not a full custom-dimensions or historical-reporting audit. This case illustrates reproducible debugging, regression testing, privacy validation and a Git → PR → CI → Netlify production workflow.
+
 ## CV management
 
 The [profile cards](i18n/portfolio.html.in) are the source for all six download links. The header and contact section reuse their URLs. Current filenames in [assets](assets/) follow this pattern.
