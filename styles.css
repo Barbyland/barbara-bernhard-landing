@@ -138,17 +138,13 @@ blockquote { margin: 0; padding-left: 1.15rem; color: var(--teal-dark); border-l
 .event-gallery { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 1.1rem; align-items: start; margin-top: 1.5rem; padding-top: 1.4rem; border-top: 1px solid #ffffff20; break-inside: avoid; }
 .event-gallery h4 { margin-top: 0; }
 /* Los anchos siguen las proporciones de las tres fotos para igualar su altura sin recortarlas. */
-.event-photos { display: grid; grid-template-columns: .562fr 1fr 1.776fr; gap: 1rem; }
+.event-photos { display: grid; grid-template-columns: .562fr 1fr 1.238fr; gap: 1rem; }
 .event-photos figure { min-width: 0; margin: 0; }
 .event-photos a { display: block; position: relative; margin: 0; border-radius: .8rem; cursor: zoom-in; }
 .event-photos img { width: 100%; height: auto; border-radius: inherit; }
 .event-photos a::after { content: ""; position: absolute; right: .45rem; bottom: .45rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #102337e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M10 7v6m-3-3h6m2 5 6 6'/%3E%3C/svg%3E") center / 1.15rem no-repeat; }
 .event-photos a:hover::after, .event-photos a:focus-visible::after { background-color: var(--teal-dark); }
 .event-photos figcaption { margin-top: .55rem; font-size: .9rem; line-height: 1.35; color: #d4dfe7; text-wrap: balance; }
-
-/* FIT América Latina. El mismo encuadre en la galería y el visor, sin alterar la foto original. */
-.fit-frame { display: block; overflow: hidden; border-radius: inherit; }
-.fit-frame img { transform: scale(1.5); transform-origin: 54% 20%; filter: brightness(1.035) contrast(1.055) saturate(1.04); }
 
 /* Proyectos y evidencias opcionales */
 #proyectos { background: white; }
@@ -191,8 +187,6 @@ blockquote { margin: 0; padding-left: 1.15rem; color: var(--teal-dark); border-l
 .viewer-image { margin-block: 1rem; }
 .viewer:has(.viewer-zoom:not([hidden])) { --photo-height: clamp(7rem, 92dvh - 10rem, 66dvh); }
 .viewer-image img { width: auto; height: auto; max-height: var(--photo-height, 66dvh); object-fit: contain; margin-inline: auto; }
-.viewer-image .fit-frame { width: min(720px, 100%, var(--photo-height, 66dvh) * 16 / 9); margin-inline: auto; }
-.viewer-image .fit-frame img { width: 100%; max-height: none; }
 .viewer-image.is-zoomed { overflow: auto; max-height: var(--photo-height); overscroll-behavior: contain; }
 .viewer-image.is-zoomed > * { width: var(--zoom-width); max-width: none; max-height: none; }
 .viewer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
