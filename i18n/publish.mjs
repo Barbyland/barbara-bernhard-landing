@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 
 // Los builds de revisión y desarrollo no reciben el destino de medición.
 export function measurementId(env) {
-  return env.NETLIFY === 'true' && env.CONTEXT === 'production' ? 'G-TQ66BLYER8' : '';
+  return env.NETLIFY === 'true' && env.CONTEXT === 'production' ? 'G-TQ6G8LYER8' : '';
 }
 
 // Netlify puede entregar un directorio de salida que ya contiene su configuración.

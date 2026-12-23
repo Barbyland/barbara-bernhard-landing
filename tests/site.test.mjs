@@ -190,5 +190,5 @@ test('Only a Netlify production build receives a measurement ID', () => {
     assert.equal(measurementId({ NETLIFY: 'true', CONTEXT: context }), '');
   }
   assert.equal(measurementId({ CONTEXT: 'production' }), '');
-  assert.equal(measurementId({ NETLIFY: 'true', CONTEXT: 'production' }), 'G-TQ66BLYER8');
+  assert.equal(measurementId({ NETLIFY: 'true', CONTEXT: 'production' }), 'G-TQ6G8LYER8');
 });

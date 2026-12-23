@@ -219,10 +219,11 @@ try {
   assert.deepEqual((await commands(page)).filter(row => row[0] === 'event'),
     [['event', 'page_view', { send_to: id, site_language: 'en' }]]);
   console.log('English redirect verified. Checking consent withdrawal and cookie removal.');
-  await page.evaluate(() => {
-    document.cookie = '_ga=test; Secure; Path=/';
-    document.cookie = '_ga_TQ66BLYER8=test; Secure; Domain=' + location.hostname + '; Path=/';
-  });
+  await page.evaluate(measurementId => {
+  document.cookie = '_ga=test; Secure; Path=/';
+  document.cookie = '_ga_' + measurementId.slice(2) +
+    '=test; Secure; Domain=' + location.hostname + '; Path=/';
+}, id);
   assert.equal((await page.cookies()).length, 2);
   await page.click(manage);
   await Promise.all([page.waitForNavigation(), page.click('#privacy-details ' + reject)]);

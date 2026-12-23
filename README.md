@@ -90,7 +90,7 @@ Spanish is served at `/` and English at `/en/`. The switcher remembers the selec
 
 ## Analytics and privacy
 
-The [production build](i18n/publish.mjs) supplies the web stream ID `G-TQ66BLYER8` only with Netlify's `NETLIFY=true` and `CONTEXT=production`. [The local script](analytics.js) also requires the exact origin `https://barbara-bernhard.netlify.app` and explicit consent. The UI can be previewed locally. Preview deployments, localhost and other origins cannot load the tag, even with a saved preference. A domain change requires reviewing both gates, cookie scope and canonical URLs.
+The [production build](i18n/publish.mjs) supplies the web stream ID `G-TQ6G8LYER8` only with Netlify's `NETLIFY=true` and `CONTEXT=production`. [The local script](analytics.js) also requires the exact origin `https://barbara-bernhard.netlify.app` and explicit consent. The UI can be previewed locally. Preview deployments, localhost and other origins cannot load the tag, even with a saved preference. A domain change requires reviewing both gates, cookie scope and canonical URLs.
 
 This is [basic consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode). Until acceptance the site does not initialize a Google queue, load a Google script or buffer interactions. The direct Google tag uses Google's `www.googletagmanager.com/gtag/js` endpoint without a Tag Manager container. Only analytics storage is granted. Ad storage, ad user data, personalization and Google Signals stay disabled.
 
