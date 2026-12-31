@@ -185,8 +185,8 @@ function initViewer() {
       image.loading = 'eager';
       image.src = link.href;
       fitPhoto();
-      zoom.hidden = !link.closest('.event-photos, .featured');
-      original.textContent = link.closest('.event-photos')
+      zoom.hidden = !link.closest('.event-photos, .featured, .education, #digital-match');
+      original.textContent = link.closest('.event-photos, .education')
         ? actions.dataset.photo : actions.dataset.original;
       frame.replaceChildren(image);
       viewer.querySelector('h2').textContent = link.dataset.title;

@@ -145,6 +145,28 @@ Use `TravelTech`, `QA` or `Business_Analyst` for the profile and `ES` or `EN` fo
 
 The build excludes the older PDFs. Temporary redirects preserve their links as the CVs evolve. Both legacy QA links lead to the Spanish QA CV and the tourism link leads to the Spanish TravelTech CV. The former hybrid profile covered several roles, so its link opens the Spanish profile picker. Restart the preview server after changing these rules.
 
+### 2026-12-31 — Final CVs, education and Digital Match
+
+The second set of six PDFs supersedes the earlier December exports. The originals include expanded language details and remove the junior label from both Business Analyst titles. The Spanish TravelTech source had a duplicate-download suffix. Public paths, redirects, SEO tags, analytics consent and deployment settings are unchanged. [Source SHA-256 values](tests/cv-sha256.json) are checked against the built downloads.
+
+**Scope and provenance**
+
+- Before this pass, the working tree already contained the first CV refresh, education dates, badge styling, translations, generated pages and README changes. The untracked automation PNG and FARO JPEG were left untouched and are outside the build.
+- Updated both i18n dictionaries, education and project partials, generated HTML, styles and the image viewer. Separated course dates, issuance dates and the UM ceremony. The intermediate TECLAB document is a statement of pending issuance. C1.1 refers to a passed course. The secondary diploma is listed after the two higher education qualifications.
+- Added 16 education WebPs and the supplied Digital Match screenshot. Only flattened derivatives may be included. Replace sensitive pixels before resizing and encoding, remove metadata and inspect full-size copies before release. Do not link to validation records or put unredacted source documents in the repository. Keep the rolled diploma photo. The older badge validation link was replaced with a local image.
+- Added Digital Match to the analytics allowlist and updated the intercepted event checks. Project results are attributed to assisted reviews. The private project suite was not rerun. No internal records or private links are included.
+
+**Local regression checks**
+
+- Build, bilingual synchronization, lint and 20 Node tests passed, including six new cases in `tests/review.test.mjs`. A stale generated badge PNG was moved out of dist. Resolved badge alt text, heading hierarchy and the distinction between static download links and JS-generated menu entries.
+- Chrome verified all 18 download entries, six browser downloads with matching SHA-256, all 16 education images and the Digital Match screenshot in each language. ES → EN → ES passed, with no console errors or horizontal page overflow at 320, 390, 768, 1024 and 1440 px.
+- The 16 education files each contain a single VP8 image payload. Visual inspection covered redactions and the selected photo. Metadata checks cannot detect personal data printed in pixels. The owner approved the redacted copies and visual layout.
+- The analytics suite checked 42 events per language, including nine CV clicks per language, consent changes, cookie removal and preview exclusions. Requests were intercepted. No production events were sent.
+- Pa11y reported zero errors in ES and EN at 375 and 1440 px. The existing 13 mobile and 14 desktop contrast notices per language concern the hero and consent banner. CSS palette review against the darkest hero gradient stop gives at least 6.05:1 for regular text and 4.25:1 for the large teal heading. Navy on white in the notice is 13.97:1. These calculations do not establish full WCAG conformance.
+- Ten external links returned HTTP 200, including the demo and Labs. Both LinkedIn variants returned HTTP 999. The July 2026 profile export lists QA in March–July 2025 and automation ending in June 2026. The portfolio follows the supplied August–December 2025 and March–July 2026 periods. The export also lists Web Development through June 2022. The site reports only the certificate date, May 17, 2022.
+- Final pre-PR review matched all 16 WebPs to the approved copies and all six browser downloads to the supplied PDF hashes. The staged changes exclude source certificates, editable documents, unrelated images, temporary files and access credentials. Build, translation checks, lint, all 20 Node tests, analytics and accessibility checks were repeated locally.
+- See the pull request for GitHub Actions and Netlify Deploy Preview results. Production release requires separate approval.
+
 ## Projects and assets
 
 Add project markup to [projects.html.in](i18n/partials/projects.html.in) with a stable ID. Link to the evidence from the relevant skill. Add localized descriptions, captions and alternative text. Store optimized JPG, PNG or WebP files directly under `assets/` with case-sensitive filenames, intrinsic dimensions and lazy loading for noncritical images. Use `{{root}}assets/filename.webp` so both pages resolve the same file.
