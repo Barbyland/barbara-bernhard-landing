@@ -109,7 +109,7 @@
     inicio: 'hero', competencias: 'skills', experiencia: 'experience', proyectos: 'projects',
     stack: 'stack', cv: 'profiles', intereses: 'interests', contacto: 'contact'
   };
-  const projects = new Set(['vialid', 'faro', 'automation', 'qa-portfolio', 'barby-digital',
+  const projects = new Set(['vialid', 'faro', 'digital-match', 'automation', 'qa-portfolio', 'barby-digital',
     'tienda-magica', 'allia', 'diario']);
 
   function projectId(key) {

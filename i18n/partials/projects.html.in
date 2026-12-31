@@ -50,6 +50,34 @@
       </article>
     </div>
     <div class="project-list">
+      <article id="digital-match" aria-labelledby="match-title">
+        <header>
+          <p class="category">{{project.category}}</p>
+          <h3 id="match-title">Digital Match – Barby Digital Labs</h3>
+          <time datetime="2026-12">{{project.date}}</time>
+          <p lang="en">Product Creator &amp; Functional Lead</p>
+          <a class="project-shot" href="{{root}}assets/digital-match.webp" data-title="Digital Match – Barby Digital Labs">
+            <img src="{{root}}assets/digital-match.webp" alt="{{project.alt}}" width="1451" height="852" loading="lazy" decoding="async">
+            <span>{{project.zoom}}</span>
+          </a>
+        </header>
+        <div>
+          <p>{{project.summary}}</p>
+          <p>{{project.engine}}</p>
+          <h4>{{project.role}}</h4>
+          <p>{{project.work}}</p>
+          <details>
+            <summary>{{project.results}}</summary>
+            <p>{{project.tests}}</p>
+            <p>{{project.audit}}</p>
+          </details>
+          <p class="category">Lovable · Codex · TypeScript · Vitest · ESLint</p>
+          <div class="project-links">
+            <a href="https://digital-match-barby.lovable.app/" target="_blank" rel="noopener noreferrer">{{project.demo}}</a>
+            <a href="https://barbydigital.com.ar/labs" target="_blank" rel="noopener noreferrer">Barby Digital Labs</a>
+          </div>
+        </div>
+      </article>
       <article id="automation" tabindex="-1" aria-labelledby="automation-title">
         <header>
           <p class="category">Python · Selenium · Pytest · API Testing</p>

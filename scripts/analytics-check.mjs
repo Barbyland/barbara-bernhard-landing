@@ -115,18 +115,18 @@ async function checkEvents(page, language) {
     document.querySelector('#privacy-details a').click();
     return count;
   });
-  assert.equal(opened, 13);
-  for (const project_id of ['vialid', 'vialid', 'vialid', 'faro', 'faro',
+  assert.equal(opened, 30);
+  for (const project_id of ['vialid', 'vialid', 'vialid', 'faro', 'faro', 'digital-match',
     'automation', 'qa-portfolio', 'barby-digital', 'allia', 'diario']) {
     event('project_interaction', { project_id, action_type: 'evidence', placement: 'projects' });
   }
   for (const [where, placement, projects] of [
     ['#experiencia', 'experience', ['faro', 'barby-digital']],
-    ['#proyectos', 'projects', ['faro', 'automation', 'qa-portfolio', 'barby-digital', 'tienda-magica', 'diario', 'diario']]
+    ['#proyectos', 'projects', ['faro', 'digital-match', 'digital-match', 'automation', 'qa-portfolio', 'barby-digital', 'tienda-magica', 'diario', 'diario']]
   ]) {
     await page.$$eval(where + ' a[target="_blank"]', links => links.forEach(link => link.click()));
     projects.forEach((project_id, index) => {
-      const repo = placement === 'projects' && [1, 2, 6].includes(index);
+      const repo = placement === 'projects' && [3, 4, 8].includes(index);
       event('project_interaction', { project_id, action_type: repo ? 'repository' : 'demo', placement });
     });
   }
@@ -144,7 +144,7 @@ async function checkEvents(page, language) {
   assert.deepEqual(rows.filter(row => row[0] === 'event'), expected);
   assert.equal(rows.filter(row => row[0] === 'config').length, 1);
   assert.ok(!/private-marker|mailto:|@|\.pdf|debug_mode|user_id|session_start/.test(JSON.stringify(rows)));
-  console.log(language + ': ' + expected.length + ' events verified, including 9 CV links and 10 project images.');
+  console.log(language + ': ' + expected.length + ' events verified, including 9 CV links and 11 project images and 16 education links.');
 }
 
 try {

@@ -2,53 +2,130 @@
   <div class="container education-grid">
     <h2 id="formacion-title">{{education.title}}</h2>
     <div class="education-list">
-      <article>
-        <time datetime="2026-12">{{education.december}}</time>
-        <div><h3>{{education.ads}}</h3><span>Academia BA Emprende</span></div>
-      </article>
-      <article>
-        <time datetime="2026">2026</time>
-        <div><h3>Automation Testing</h3><span>Agencia de Habilidades para el Futuro / GCBA</span></div>
-      </article>
-      <article>
-        <time datetime="2026-02">{{education.february}}</time>
-        <div><h3>{{education.bi}}</h3><span>Talento Tech, Agencia de Habilidades para el Futuro, GCBA</span></div>
-      </article>
+      <h3 class="study-group">{{education.academic}}</h3>
       <article>
         <span class="study-period">2024–2025</span>
-        <div><h3 lang="es-AR">Tecnicatura Superior en Programación</h3><span>{{education.programming}}</span></div>
-      </article>
-      <article>
-        <time datetime="2025">2025</time>
-        <div><h3>{{education.qa}}</h3><span>Agencia de Habilidades para el Futuro / GCBA</span></div>
-      </article>
-      <article>
-        <time datetime="2025">2025</time>
-        <div><h3>{{education.assistant}}</h3><span>TECLAB</span></div>
-      </article>
-      <article>
-        <time datetime="2025-03">{{education.march}}</time>
-        <div><h3>{{education.python}}</h3><span>Talento Tech, GCBA</span></div>
-      </article>
-      <article>
-        <time datetime="2022">2022</time>
-        <div><h3>{{education.web}}</h3><span>Coderhouse</span></div>
-      </article>
-      <article>
-        <time datetime="2022">2022</time>
-        <div><h3>JavaScript</h3><span>Coderhouse</span></div>
-      </article>
-      <article>
-        <time datetime="2021">2021</time>
-        <div><h3>{{education.marketing}}</h3><span>Google Actívate</span></div>
+        <div>
+          <h4>Tecnicatura Superior en Programación</h4>
+          <p>{{education.degree}}</p>
+          <a class="certificate" href="{{root}}assets/teclab.webp" data-title="Tecnicatura Superior en Programación" data-alt="{{education.diploma}} · Tecnicatura Superior en Programación · Bárbara Bernhard">{{education.diploma}}<span class="visually-hidden"> · Tecnicatura Superior en Programación</span></a>
+        </div>
       </article>
       <article>
         <span class="study-period">2005–2013</span>
-        <div><h3 lang="es-AR">Licenciatura en Turismo</h3><span>{{education.tourism}}</span></div>
+        <div>
+          <h4>Licenciatura en Turismo</h4>
+          <p>{{education.um}}</p>
+          <a class="certificate" href="{{root}}assets/colacion-um.webp" data-title="Licenciatura en Turismo" data-alt="{{education.photoAlt}}">{{education.photo}}<span class="visually-hidden"> · Licenciatura en Turismo</span></a>
+        </div>
+      </article>
+      <article>
+        <time datetime="2003-12-12">{{education.naturalDate}}</time>
+        <div>
+          <h4>{{education.school}}</h4>
+          <p>Deutsche Schule Hurlingham</p>
+          <a class="certificate" href="{{root}}assets/bachiller.webp" data-title="{{education.school}}" data-alt="{{education.diploma}} · {{education.school}} · Bárbara Bernhard">{{education.diploma}}<span class="visually-hidden"> · {{education.school}}</span></a>
+        </div>
+      </article>
+      <h3 class="study-group">{{education.technical}}</h3>
+      <article>
+        <div class="study-period"><time datetime="2026-03-16">{{education.automationStart}}</time> – <time datetime="2026-07-20">{{education.automationEnd}}</time></div>
+        <div>
+          <h4>{{education.automation}}</h4>
+          <p>Talento Tech / GCBA · {{education.hours}} · {{education.certificateIssued}} {{education.july}}</p>
+          <a class="certificate" href="{{root}}assets/automation.webp" data-title="{{education.automation}}" data-alt="{{education.cert}} · {{education.automation}} · Bárbara Bernhard">{{education.cert}}<span class="visually-hidden"> · {{education.automation}}</span></a>
+          <div class="credential"><img src="{{root}}assets/badge-automation.webp" width="64" height="64" loading="lazy" alt="{{education.badgeAutomation}}"><div><p>{{education.badgeIssued}} <time datetime="2026-08-05">{{education.badgeDate}}</time></p><a class="certificate" href="{{root}}assets/badge-automation.webp" data-title="Automatización QA" data-alt="{{education.badgeAutomation}}">{{education.badge}}<span class="visually-hidden"> · Automatización QA</span></a></div></div>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-02">{{education.february}}</time>
+        <div>
+          <h4>{{education.bi}}</h4>
+          <p>Talento Tech / GCBA</p>
+          <a class="certificate" href="{{root}}assets/power-bi.webp" data-title="{{education.bi}}" data-alt="{{education.cert}} · {{education.bi}} · Bárbara Bernhard">{{education.cert}}<span class="visually-hidden"> · {{education.bi}}</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="study-period"><time datetime="2025-08-25">{{education.qaStart}}</time> – <time datetime="2025-12-12">{{education.qaEnd}}</time></div>
+        <div>
+          <h4>{{education.qa}}</h4>
+          <p>Talento Tech / GCBA · {{education.hours}}</p>
+          <a class="certificate" href="{{root}}assets/testing.webp" data-title="{{education.qa}}" data-alt="{{education.cert}} · {{education.qa}} · Bárbara Bernhard">{{education.cert}}<span class="visually-hidden"> · {{education.qa}}</span></a>
+          <div class="credential"><img src="{{root}}assets/badge-testing.webp" width="64" height="64" loading="lazy" alt="{{education.badgeTesting}}"><div><p>{{education.qabadge}}</p><a class="certificate" href="{{root}}assets/badge-testing.webp" data-title="{{education.qabadge}}" data-alt="{{education.badgeTesting}}">{{education.badge}}<span class="visually-hidden"> · {{education.qabadge}}</span></a></div></div>
+        </div>
+      </article>
+      <article>
+        <div class="study-period">{{education.issued}}<br><time datetime="2025-10-30">{{education.date20251030}}</time></div>
+        <div>
+          <h4>{{education.tecia}}</h4>
+          <p>TECLAB · {{education.techHours}}</p>
+          <a class="certificate" href="{{root}}assets/ia-teclab.webp" data-title="{{education.tecia}}" data-alt="{{education.cert}} · {{education.tecia}} · Bárbara Bernhard">{{education.cert}}<span class="visually-hidden"> · {{education.tecia}}</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="study-period"><time datetime="2025-03-25">{{education.pythonStart}}</time> – <time datetime="2025-07-14">{{education.pythonEnd}}</time></div>
+        <div>
+          <h4>{{education.python}}</h4>
+          <p>Talento Tech / GCBA · {{education.hours}}</p>
+          <a class="certificate" href="{{root}}assets/python.webp" data-title="{{education.python}}" data-alt="{{education.cert}} · {{education.python}} · Bárbara Bernhard">{{education.cert}}<span class="visually-hidden"> · {{education.python}}</span></a>
+        </div>
+      </article>
+      <article>
+        <span class="study-period">2025</span>
+        <div>
+          <h4>{{education.assistant}}</h4>
+          <p>{{education.assistantInfo}}</p>
+          <a class="certificate" href="{{root}}assets/auxiliar.webp" data-title="{{education.assistant}}" data-alt="{{education.note}} · {{education.assistant}} · Bárbara Bernhard">{{education.note}}<span class="visually-hidden"> · {{education.assistant}}</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="study-period">{{education.issued}}<br><time datetime="2022-08-18">{{education.date20220818}}</time></div>
+        <div>
+          <h4>JavaScript</h4>
+          <p>Coderhouse · {{education.jsHours}}</p>
+          <a class="certificate" href="{{root}}assets/javascript.webp" data-title="JavaScript" data-alt="{{education.cert}} · JavaScript · Bárbara Bernhard">{{education.cert}}<span class="visually-hidden"> · JavaScript</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="study-period">{{education.issued}}<br><time datetime="2022-05-17">{{education.date20220517}}</time></div>
+        <div>
+          <h4>{{education.web}}</h4>
+          <p>Coderhouse · {{education.webHours}}</p>
+          <a class="certificate" href="{{root}}assets/web.webp" data-title="{{education.web}}" data-alt="{{education.cert}} · {{education.web}} · Bárbara Bernhard">{{education.cert}}<span class="visually-hidden"> · {{education.web}}</span></a>
+        </div>
+      </article>
+      <h3 class="study-group">{{education.other}}</h3>
+      <article>
+        <div class="study-period"><time datetime="2026-11">{{education.november}}</time> – <time datetime="2026-12">{{education.aiEnd}}</time></div>
+        <div>
+          <h4>{{education.ai}}</h4>
+          <p>Academia BA Emprende · {{education.participation}} · <time datetime="2026-12-21">{{education.date20261221}}</time></p>
+          <a class="certificate" href="{{root}}assets/ia-emprendedores.webp" data-title="{{education.ai}}" data-alt="{{education.note}} · {{education.ai}} · Bárbara Bernhard">{{education.note}}<span class="visually-hidden"> · {{education.ai}}</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="study-period">{{education.participation}}<br><time datetime="2026-12-14">{{education.date20261214}}</time></div>
+        <div>
+          <h4>{{education.ads}}</h4>
+          <p>Academia BA Emprende</p>
+          <a class="certificate" href="{{root}}assets/meta-ads.webp" data-title="{{education.ads}}" data-alt="{{education.note}} · {{education.ads}} · Bárbara Bernhard">{{education.note}}<span class="visually-hidden"> · {{education.ads}}</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="study-period">{{education.participation}}<br><time datetime="2025-03-13">{{education.date20250313}}</time></div>
+        <div>
+          <h4>{{education.workshop}}</h4>
+          <p>TECLAB</p>
+          <a class="certificate" href="{{root}}assets/workshop.webp" data-title="{{education.workshop}}" data-alt="{{education.cert}} · {{education.workshop}} · Bárbara Bernhard">{{education.cert}}<span class="visually-hidden"> · {{education.workshop}}</span></a>
+        </div>
+      </article>
+      <article>
+        <time datetime="2021">2021</time>
+        <div><h4>{{education.marketing}}</h4><span>Google Actívate</span></div>
       </article>
       <article>
         <time datetime="2007-03">{{education.worldspanDate}}</time>
-        <div><h3>{{education.worldspan}}</h3><span>Buenos Aires</span></div>
+        <div><h4>{{education.worldspan}}</h4><span>Buenos Aires</span></div>
       </article>
     </div>
   </div>
@@ -60,14 +137,16 @@
       <li><strong>{{languages.english}}</strong><span>{{languages.intermediate}}</span></li>
       <li><strong>{{languages.portuguese}}</strong><span>{{languages.intermediate}}</span></li>
     </ul>
-    <div class="german-studies">
-      <h3>{{languages.germanStudy}}</h3>
-      <dl>
-        <dt><time datetime="2005">2005</time></dt>
-        <dd>{{languages.goethe}}</dd>
-        <dt><time datetime="2004">2004</time></dt>
-        <dd>{{languages.university}}</dd>
-      </dl>
+    <div class="language-studies">
+      <h3>{{languages.study}}</h3>
+      <h4>{{languages.german}}</h4>
+      <p>{{languages.background}}</p>
+      <p>{{languages.germany}}</p>
+      <p>{{languages.goethe}}</p>
+      <h4>{{languages.english}}</h4>
+      <p>{{languages.englishUse}}</p>
+      <h4>{{languages.portuguese}}</h4>
+      <p>{{languages.portugueseUse}}</p>
     </div>
   </section>
 </section>
