@@ -60,6 +60,20 @@ async function fixture(origin = production, buildId = id) {
 }
 
 const commands = page => page.evaluate(() => (window.dataLayer || []).map(args => [...args]));
+
+// A manual event alone does not rule out a second view at Google tag startup.
+function checkPageView(rows, language) {
+  assert.deepEqual(rows.slice(0, 5).map(row => row[0]), ['consent', 'consent', 'set', 'js', 'config']);
+  const options = rows[4][2];
+  assert.equal(options.send_page_view, false);
+  assert.equal(options.page_location, production + (language === 'es' ? '/' : '/en/'));
+  assert.deepEqual(rows.filter(row => row[0] === 'set'), [['set', options]]);
+  assert.deepEqual(rows.filter(row => row[0] === 'config'), [['config', id, options]]);
+  assert.deepEqual(rows.filter(row => row[0] === 'event' && row[1] === 'page_view'),
+    [['event', 'page_view', { send_to: id, site_language: language }]]);
+  return options;
+}
+
 async function inactive(page, tags, previous = 0) {
   assert.equal(tags.length, previous);
   assert.equal(await page.evaluate(() => !!(window.gtag || window.dataLayer ||
@@ -142,7 +156,7 @@ async function checkEvents(page, language) {
   }
   const rows = await commands(page);
   assert.deepEqual(rows.filter(row => row[0] === 'event'), expected);
-  assert.equal(rows.filter(row => row[0] === 'config').length, 1);
+  checkPageView(rows, language);
   assert.ok(!/private-marker|mailto:|@|\.pdf|debug_mode|user_id|session_start/.test(JSON.stringify(rows)));
   console.log(language + ': ' + expected.length + ' events verified, including 9 CV links and 11 project images and 16 education links.');
 }
@@ -183,7 +197,7 @@ try {
   await page.click(manage);
   await page.click('#privacy-details ' + accept);
   assert.deepEqual(tags, ['']);
-  const [defaults, update, init, config, view, ...extra] = await commands(page);
+  const [defaults, update, , init, config, view, ...extra] = await commands(page);
   const ads = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
   assert.deepEqual(defaults, ['consent', 'default', { ...ads, analytics_storage: 'denied' }]);
   assert.deepEqual(update, ['consent', 'update', { ...ads, analytics_storage: 'granted' }]);
@@ -201,7 +215,7 @@ try {
   await page.setViewport({ width: 390, height: 844 });
   await Promise.all([page.waitForNavigation(), page.click('.language-switch [hreflang="en-US"]')]);
   assert.equal(tags.length, 2);
-  assert.equal((await commands(page))[3][2].page_location, production + '/en/');
+  checkPageView(await commands(page), 'en');
   await checkEvents(page, 'en');
 
   // The root document redirects to the remembered language. Unrelated network
@@ -216,6 +230,7 @@ try {
     document.documentElement.lang === 'en-US' && document.readyState === 'complete' &&
     typeof window.gtag === 'function');
   assert.equal(tags.length, 3, 'Automatic language redirect must not count the Spanish page');
+  checkPageView(await commands(page), 'en');
   assert.deepEqual((await commands(page)).filter(row => row[0] === 'event'),
     [['event', 'page_view', { send_to: id, site_language: 'en' }]]);
   console.log('English redirect verified. Checking consent withdrawal and cookie removal.');
@@ -241,7 +256,7 @@ try {
   await page.click('#privacy-notice [data-privacy-open]');
   await screenshot(page, 'en-preferencias');
   await Promise.all([page.waitForResponse(loader), page.click('#privacy-details ' + accept)]);
-  const fields = (await commands(page))[3][2];
+  const fields = checkPageView(await commands(page), 'en');
   assert.equal(fields.page_referrer, '');
   assert.ok(!Object.keys(fields).some(k => k.startsWith('campaign_')));
   assert.ok(!JSON.stringify(await commands(page)).includes('private-marker'));
