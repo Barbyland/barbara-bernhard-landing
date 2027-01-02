@@ -82,6 +82,25 @@ Una segunda copia oficial de `gtag.js` obtenida el 01/01/2027 (SHA-256 `2cb07bc3
 
 Pasaron sincronización ES/EN, build, lint, 20/20 pruebas Node y 42 eventos de la cola por idioma. Se verificaron rechazo, aceptación, cambio de preferencia, retirada, borrado de cookies, expiración, navegación, exclusión en localhost, previews, HTTP y builds sin ID. Pa11y informó cero errores por idioma a 375 y 1440 px. Siguen los 13 y 14 avisos manuales de contraste, respectivamente. Windows notificó al cerrar Chrome que algunos procesos secundarios ya habían terminado. Las pruebas devolvieron código 0.
 
+## Verificación de producción · 01/01/2027
+
+El [PR #7](https://github.com/Barbyland/barbara-bernhard-landing/pull/7) conservó el SHA aprobado `f321e0f608d7310ecfc7d66f124936960cd7e9b0`. Pasaron [Actions del PR](https://github.com/Barbyland/barbara-bernhard-landing/actions/runs/53228014991) y [Deploy Preview](https://deploy-preview-7--barbara-bernhard.netlify.app/). El [merge en main](https://github.com/Barbyland/barbara-bernhard-landing/commit/5e045a31f5b3c9c5030ad9723d3452a8550c6ece) (`5e045a3`) tiene el mismo árbol y pasó [Actions de producción](https://github.com/Barbyland/barbara-bernhard-landing/actions/runs/53228719496).
+
+Se consultaron directamente [ES](https://barbara-bernhard.netlify.app/?lang=es) y [EN](https://barbara-bernhard.netlify.app/en/) en Netlify. Los HTML normalizados con el ID de producción y los scripts y estilos coincidieron con la versión aprobada. Los 49 recursos internos respondieron con HTTP 200. Los seis PDF coincidieron con los [SHA-256 de referencia](../tests/cv-sha256.json).
+
+| Transporte interceptado por idioma | ES | EN |
+| --- | --- | --- |
+| Vistas al aceptar | 1 | 1 |
+| Idioma de la vista y de los clics | `es` | `en` |
+| Eventos `cv_download_click` únicos | 9 de 9 | 9 de 9 |
+| Ubicación sin consulta ni fragmento | `/` | `/en/` |
+
+Para el transporte se sustituyó en memoria la lectura de `dist` por los HTML, JS y CSS obtenidos de producción. Chrome ejecutó estos archivos y la etiqueta oficial (SHA-256 `2cb07bc35c33eb2198872387f5cbff6aefa8a8a60e3cc2ae66425f06829f10fa`) sin salida de red. Se conservó la campaña permitida, se redujo la referencia al origen y se descartó el marcador sintético. Se contó un clic por perfil y ubicación. No se enviaron eventos a GA4 ni se consultaron recuentos procesados.
+
+En una segunda ejecución, la recarga con permiso guardado añadió una sola vista por idioma. Al revocar el permiso, las cookies de GA4 pasaron de dos a cero en cada idioma y la recarga de retirada no añadió vistas.
+
+Con el sitio en línea y el cargador interceptado se validaron 42 eventos de la cola por idioma, redirección al inglés, rechazo, aceptación, cambio de preferencia, expiración y borrado de cookies. Se verificó la exclusión en localhost y 127.0.0.1 con el build servido por interceptación. En la preview real, aceptar y recargar en ES y EN dejó el ID vacío, sin etiqueta, cola ni cookies de GA4. No se modificó la configuración de Analytics ni de Tag Manager.
+
 ## Referencias
 
 - [Google Analytics · Vistas automáticas y cambios de historial](https://developers.google.com/analytics/devguides/collection/ga4/views)
