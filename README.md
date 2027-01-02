@@ -145,6 +145,12 @@ Use `TravelTech`, `QA` or `Business_Analyst` for the profile and `ES` or `EN` fo
 
 The build excludes the older PDFs. Temporary redirects preserve their links as the CVs evolve. Both legacy QA links lead to the Spanish QA CV and the tourism link leads to the Spanish TravelTech CV. The former hybrid profile covered several roles, so its link opens the Spanish profile picker. Restart the preview server after changing these rules.
 
+### 2027-01-01 — GA4 page view regression
+
+- The Google tag prepared an automatic view before destination settings took effect. The site also queued a manual view. After consent, `analytics.js` now applies the existing privacy, URL, cookie and page view options through `set` before `js`, reuses them in `config` and retains the manual event with its language.
+- The intercepted real tag produced two views per load before the fix and one afterwards in both languages. All nine CV clicks per language were preserved and the synthetic URL marker was filtered. No test hits reached Google. Analytics and Tag Manager settings were unchanged.
+- Build, translation checks, lint, 20 Node tests, 42 queued events per language and accessibility checks passed. The [investigation and reproduction steps](docs/GA4-PAGE-VIEW.md) cover the CI assertions and the separate real-tag transport check.
+
 ### 2026-12-31 — Final CVs, education and Digital Match
 
 The second set of six PDFs supersedes the earlier December exports. The originals include expanded language details and remove the junior label from both Business Analyst titles. The Spanish TravelTech source had a duplicate-download suffix. Public paths, redirects, SEO tags, analytics consent and deployment settings are unchanged. [Source SHA-256 values](tests/cv-sha256.json) are checked against the built downloads.
@@ -174,7 +180,7 @@ The second set of six PDFs supersedes the earlier December exports. The original
 - Chrome verified ES → EN → ES, five widths from 320 to 1440 px, internal anchors and 18 localized download links. All six browser downloads matched the [source SHA-256 values](tests/cv-sha256.json). No browser console or page errors were observed.
 - The 16 education WebPs, including the two badges, matched the approved redacted gallery byte for byte. All opened in both languages, as did the Digital Match screenshot. The demo and Labs links both returned HTTP 200.
 - Consent checks passed for rejection, persistence, acceptance, withdrawal, cookie removal and expiry. The intercepted loader test verified 42 queued events per language. With the real Google tag, no loader or collection requests were observed before opt-in. Each tested profile download click produced one `cv_download_click` with the expected language and profile.
-- **Open analytics finding.** In fresh browser contexts, one initial consent grant generated one `page_view` command in the site queue but two outgoing `page_view` payloads per page, one without `site_language` and one with it. This reproduced in ES and EN without download clicks. Collection requests were intercepted before delivery, so reporting in GA4 and the cause remain unconfirmed. Check stream settings and automatic page views before changing tracking. No analytics configuration was changed.
+- **Analytics finding at release.** In fresh browser contexts, one initial consent grant generated one `page_view` command in the site queue but two outgoing `page_view` payloads per page, one without `site_language` and one with it. This reproduced in ES and EN without download clicks. Collection requests were intercepted before delivery, so reporting in GA4 and the cause remain unconfirmed. Check stream settings and automatic page views before changing tracking. No analytics configuration was changed.
 
 ## Projects and assets
 

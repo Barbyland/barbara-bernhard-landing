@@ -90,12 +90,15 @@
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', { ...ads, analytics_storage: 'denied' });
     window.gtag('consent', 'update', { ...ads, analytics_storage: 'granted' });
-    window.gtag('js', new Date());
-    window.gtag('config', id, {
+    const options = {
       ...sourceFields(), send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false, cookie_domain: location.hostname,
       cookie_expires: 60 * 86400, cookie_update: false, cookie_flags: 'SameSite=Lax;Secure'
-    });
+    };
+    // La etiqueta puede iniciar la medición antes de procesar el config del destino.
+    window.gtag('set', options);
+    window.gtag('js', new Date());
+    window.gtag('config', id, options);
     tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
